@@ -69,3 +69,10 @@ main.section { padding: 32px 30px; }
   .search-submit { width: 100%; }
   .listing-controls { flex-wrap: wrap; }
 }
+@media (min-width: 1025px) {
+  .hotel-card { flex-direction: row; }
+  .hotel-thumb { position: relative; width: 42%; height: auto; min-height: 170px; flex-shrink: 0; }
+  .hotel-thumb img { position: absolute; inset: 0; }
+  .hotel-info { min-width: 0; }
+  .hotel-bottom-row { flex-wrap: wrap; }
+}
