@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayScape | Login</title>
+  <link rel="stylesheet" href="Login-page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <header class="navbar">
+    <a class="brand" href="#">
+        <img src="../stayscape-auth-updated/StayScape Ethiopia Travel Logo.png">
+    </a>
+       
+
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Destinations </a>
+      <a href="#">Hotels </a>
+      <a href="#">Experiences</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="search-button" aria-label="Search">⌕</button>
+      <a class="login-link" href="#loginPanel" id="navLogin">Login</a>
+      <a class="signup-link" href="#registerPanel" id="navRegister">♙ Sign Up</a>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="welcome">Welcome to</p>
+        <h1>Stay<span>Scape</span></h1>
+        <p class="hero-description">Discover Ethiopia's beauty,<br>book your stay with ease.</p>
+        <div class="gold-line"></div>
+
+        <div class="benefits">
+          <div class="benefit"><span>▣</span><small>Trusted Hotels</small></div>
+          <div class="benefit"><span>✓</span><small>Secure Booking</small></div>
+          <div class="benefit"><span>◷</span><small>24/7 Support</small></div>
+        </div>
+
+        <p class="explore-script">Explore Ethiopia</p>
+      </div>
+    </section>
+
+    <section class="auth-area">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="tab active" id="loginTab" type="button" role="tab" 
+          aria-selected="true" aria-controls="loginPanel">♟ &nbsp; Login</button>
+          <button class="tab" id="registerTab" type="button" role="tab" 
+          aria-selected="false" aria-controls="registerPanel">♟ &nbsp; Register</button>
+        </div>
+
+        <div class="form-content" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+          <h2>Welcome Back!</h2>
+          <p class="form-subtitle">Sign in to your StayScape account</p>
+          <form id="loginForm">
+            <label class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input id="loginIdentity" type="text" placeholder="Email or Phone Number" 
+              autocomplete="username" aria-label="Email or phone number" required>
+            </label>
+            <label class="input-wrap">
+              <span class="input-icon" aria-hidden="true">▣</span>
+              <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+              <button class="show-password" type="button" data-password-toggle="loginPassword" aria-label="Show password">◉</button>
+            </label>
+            <div class="form-options">
+              <label class="remember">
+              <input type="checkbox" id="rememberMe"> 
+              <span>Remember me</span>
+            </label>
+              <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+            </div>
+            <button class="submit-button" type="submit">↪ &nbsp; Login</button>
+            <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+          </form>
+          <div class="separator">
+            <span>or continue with</span>
+          </div>
+          <div class="social-buttons">
+            <button type="button" class="social-demo"><b class="google">G</b> Google</button>
+            <button type="button" class="social-demo"><b class="facebook">f</b> Facebook</button>
+            <button type="button" class="social-demo"><b class="apple">●</b> Apple</button>
+          </div>
+          <p class="create-account">Don't have an account? 
+            <a href="#" id="showRegisterLink">Create Account</a>
+          </p>
+        </div>
+
+        <div class="form-content" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
+          <h2>Create Account</h2>
+          <p class="form-subtitle">Join StayScape and discover Ethiopia</p>
+          <form id="registerForm">
+            <label class="input-wrap">
+              <span class="input-icon" aria-hidden="true">♙</span>
+              <input id="registerName" type="text" placeholder="Full Name" autocomplete="name" aria-label="Full name" required>
+            </label>
+            <label class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input id="registerEmail" type="email" placeholder="Email Address" autocomplete="email" aria-label="Email address" required>
+            </label>
+            <label class="input-wrap">
+              <span class="input-icon" aria-hidden="true">▣</span>
+              <input id="registerPassword" type="password" placeholder="Create Password" autocomplete="new-password" aria-label="Create password" minlength="8" required>
+              <button class="show-password" type="button" data-password-toggle="registerPassword" aria-label="Show password">◉</button>
+            </label>
+            <label class="input-wrap">
+              <span class="input-icon" aria-hidden="true">▣</span>
+              <input id="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password" aria-label="Confirm password" minlength="8" required>
+              <button class="show-password" type="button" data-password-toggle="confirmPassword" aria-label="Show password">◉</button>
+            </label>
+            <label class="remember terms">
+              <input type="checkbox" id="acceptTerms" required>
+              <span>I agree to the terms and conditions</span></label>
+            <button class="submit-button" type="submit">♙ &nbsp; Create Account</button>
+            <p class="form-message" id="registerMessage" role="status" aria-live="polite"></p>
+          </form>
+          <p class="create-account">Already have an account? <a href="#" id="showLoginLink">Login</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark">⌂</span><strong>StayScape</strong>
+    </div>
+    <span class="footer-divider"></span>
+    <p>Discover Ethiopia <span>•</span> Stay Better with StayScape</p>
+    <div class="social-icons">
+      <a href="#">f</a>
+      <a href="#">▶</a>
+      <a href="#">◎</a>
+      <a href="#">𝕏</a>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
+
+/
