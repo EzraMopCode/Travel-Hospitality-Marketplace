@@ -1,7 +1,13 @@
 
+/* =================================
+   STAYSCAPE - GLOBAL DESIGN SYSTEM
+================================= */
+
 :root {
+    /* Colors */
     --primary: #285744;
     --primary-dark: #1D4032;
+    --link-color: #1A5338;
     --cream: #F7F1E6;
     --gold: #C69B45;
     --brown: #654632;
@@ -9,26 +15,40 @@
     --text: #292D29;
     --muted: #777777;
     --border: #E5DDCF;
+    --success: #238653;
+    --danger: #C94C4C;
 
-    --font-main: Arial, sans-serif;
+    /* Typography */
+    --font-main: 'Poppins', Arial, sans-serif;
+    --font-second: 'Inter', Arial, sans-serif;
 
+
+    /* Rounded corners */
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 18px;
 
+    /* Shadows */
     --shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+    /* Layout */
+    --container-width: 1440px;
 }
 
+/* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: var(--font-main);
     background: var(--cream);
-    color: var(--text);
     line-height: 1.6;
 }
 
@@ -42,21 +62,49 @@ a {
     color: inherit;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
+/* Container */
 .container {
     width: 100%;
-    max-width: 1440px;
-    margin: auto;
+    max-width: var(--container-width);
+    margin: 0 auto;
     padding: 0 30px;
 }
 
+/* Headings */
+h1, h2, h3, h4 {
+    color: var(--primary);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 36px;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+h3 {
+    font-size: 19px;
+}
+
+/* Sections */
 .section {
     padding: 32px 0;
 }
 
+.section-title {
+    margin-bottom: 20px;
+}
+
+/* Cards */
 .card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -65,6 +113,7 @@ button, input, select, textarea {
     padding: 20px;
 }
 
+/* Buttons */
 .btn {
     display: inline-block;
     padding: 11px 22px;
@@ -73,11 +122,16 @@ button, input, select, textarea {
     cursor: pointer;
     font-weight: 600;
     text-align: center;
+    transition: 0.3s ease;
 }
 
 .btn-primary {
     background: var(--primary);
     color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
 }
 
 .btn-secondary {
@@ -86,22 +140,29 @@ button, input, select, textarea {
     border-color: var(--primary);
 }
 
+.btn-secondary:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
 .btn-accent {
     background: var(--gold);
     color: var(--text);
 }
 
-.form-control {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--white);
-}
 
+/* Responsive */
 @media (max-width: 768px) {
     .container {
         padding: 0 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
     }
 
     .section {
