@@ -19,11 +19,108 @@
 
     <main>
         <!-- Homepage content will be added here -->
-    </main>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayScape – Explore Ethiopia. Stay Better.</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    <footer>
-        <!-- Shared footer will be added here -->
-    </footer>
+<header>
+  <div class="nav">
+    <a href="#" class="logo"><i class="fa-solid fa-mountain-sun"></i>
+      <div><b>StayScape</b><small>Explore Ethiopia. Stay Better.</small></div></a>
+    <nav class="menu">
+      <a class="active" href="#">Home</a>
+      <a href="#">Destinations <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#">Experiences</a><a href="#">About</a><a href="#">Contact</a>
+    </nav>
+    <div class="actions">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <button class="btn outline">Login</button>
+      <button class="btn solid"><i class="fa-regular fa-user"></i> Sign Up</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge"><i class="fa-solid fa-location-dot"></i> Discover Ethiopia</div>
+    <h1>Experience the Beauty of Ethiopia with <span>StayScape</span></h1>
+    <p>Find the perfect hotel, explore amazing destinations, and enjoy Ethiopian hospitality.</p>
+  </div>
+</section>
+
+<form class="search" onsubmit="return false">
+  <div class="field"><i class="fa-solid fa-location-dot"></i>
+    <div><label>Destination</label>
+      <select><option>Addis Ababa</option><option>Bahir Dar</option><option>Lalibela</option><option>Gondar</option><option>Hawassa</option><option>Axum</option></select></div></div>
+  <div class="field"><i class="fa-regular fa-calendar"></i>
+    <div><label>Check In</label><input type="date" value="2026-12-12"></div></div>
+  <div class="field"><i class="fa-regular fa-calendar"></i>
+    <div><label>Check Out</label><input type="date" value="2026-12-15"></div></div>
+  <div class="field" style="border:0"><i class="fa-solid fa-user-group"></i>
+    <div><label>Guests</label><select><option>2 Adults</option><option>1 Adult</option><option>3 Adults</option><option>4 Adults</option></select></div></div>
+  <button class="go"><i class="fa-solid fa-magnifying-glass"></i> Search Hotels</button>
+</form>
+
+<main class="wrap">
+  <div class="title"><h2>Popular Destinations</h2><a href="#">Explore More →</a></div>
+  <div class="dests">
+    <a href="#" class="dest img" style="background-image:var(--img-addis),linear-gradient(135deg,#4a7fb5,#9ec3e0)"><span><i class="fa-solid fa-location-dot"></i>Addis Ababa</span></a>
+    <a href="#" class="dest img" style="background-image:var(--img-bahirdar),linear-gradient(135deg,#3b7a8c,#8fc1c9)"><span><i class="fa-solid fa-location-dot"></i>Bahir Dar</span></a>
+    <a href="#" class="dest img" style="background-image:var(--img-lalibela),linear-gradient(135deg,#8a5a3b,#c99b6b)"><span><i class="fa-solid fa-location-dot"></i>Lalibela</span></a>
+    <a href="#" class="dest img" style="background-image:var(--img-gondar),linear-gradient(135deg,#7a6a52,#b9a47e)"><span><i class="fa-solid fa-location-dot"></i>Gondar</span></a>
+    <a href="#" class="dest img" style="background-image:var(--img-hawassa),linear-gradient(135deg,#3f7f5a,#8fc4a0)"><span><i class="fa-solid fa-location-dot"></i>Hawassa</span></a>
+    <a href="#" class="dest img" style="background-image:var(--img-axum),linear-gradient(135deg,#5a7fa0,#a8c4d8)"><span><i class="fa-solid fa-location-dot"></i>Axum</span></a>
+  </div>
+
+  <section class="why">
+    <h3>Why Choose StayScape?</h3>
+    <div class="item"><i class="fa-regular fa-handshake"></i><span>Trusted by<br>Travelers</span></div>
+    <div class="item"><i class="fa-solid fa-shield-halved"></i><span>Secure &amp; Easy<br>Booking</span></div>
+    <div class="item"><i class="fa-solid fa-headset"></i><span>24/7 Customer<br>Support</span></div>
+    <div class="item heart"><i class="fa-regular fa-heart"></i><span>Authentic Ethiopian<br>Experience</span></div>
+    <div class="deco"></div>
+  </section>
+
+  <div class="title"><h2>Featured Hotels &amp; Accommodations</h2><a href="#">View All Hotels →</a></div>
+  <div class="hotels">
+    <article class="hotel">
+      <div class="img" style="background-image:var(--img-hotel1),linear-gradient(135deg,#2c4a7a,#e8b04a)"></div>
+      <div class="info"><i class="fa-regular fa-heart heart"></i>
+        <h4>Skyline Hotel Addis</h4><div class="loc"><i class="fa-solid fa-location-dot"></i> Addis Ababa</div>
+        <div class="rate"><i class="fa-solid fa-star"></i> <b>4.7</b> (124 reviews)</div>
+        <div class="price">ETB 2,500 <small>/ night</small></div></div>
+    </article>
+    <article class="hotel">
+      <div class="img" style="background-image:var(--img-hotel2),linear-gradient(135deg,#3b7a8c,#9bb36b)"></div>
+      <div class="info"><i class="fa-regular fa-heart heart"></i>
+        <h4>Blue Nile Resort</h4><div class="loc"><i class="fa-solid fa-location-dot"></i> Bahir Dar</div>
+        <div class="rate"><i class="fa-solid fa-star"></i> <b>4.6</b> (98 reviews)</div>
+        <div class="price">ETB 3,200 <small>/ night</small></div></div>
+    </article>
+    <article class="hotel">
+      <div class="img" style="background-image:var(--img-hotel3),linear-gradient(135deg,#8a5a3b,#6b8f5e)"></div>
+      <div class="info"><i class="fa-regular fa-heart heart"></i>
+        <h4>Lalibela Lodge</h4><div class="loc"><i class="fa-solid fa-location-dot"></i> Adibela</div>
+        <div class="rate"><i class="fa-solid fa-star"></i> <b>4.8</b> (72 reviews)</div>
+        <div class="price">ETB 4,000 <small>/ night</small></div></div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <p>Discover Ethiopia &nbsp;•&nbsp; Stay Better with StayScape</p>
+  <div class="stripe"></div>
+</footer>
+    
+
 
 </body>
 </html>
