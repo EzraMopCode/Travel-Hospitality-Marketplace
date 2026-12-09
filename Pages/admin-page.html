@@ -7,15 +7,117 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../css/admin-page.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
 </head>
 <body id="top">
 
-<div class="layout">
+      <header class="site-header">
 
+      <div class="nav-wrap">
+        <a href="index.html" class="nav-logo">
+          <img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better."/>
+     </a>
 
+        <!-- Mobile toggle (pure CSS, no JavaScript needed) -->
+        <input type="checkbox" id="nav-toggle" hidden />
+        <label for="nav-toggle" class="burger" aria-label="Open menu"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+
+        <div class="nav-panel">
+          <nav class="nav-menu" aria-label="Main">
+            <ul>
+              <li><a href="index.html" class="active">Home</a></li>
+
+              <li class="has-sub">
+                <a href="#"
+                  >Destinations <i class="fa-solid fa-chevron-down"></i
+                ></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Addis Ababa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Bahir Dar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Lalibela</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Gondar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Hawassa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Axum</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="has-sub">
+                <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-star"></i> Luxury Hotels</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-umbrella-beach"></i> Resorts</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-mountain-sun"></i> Lodges</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a>
+                  </li>
+                </ul>
+              </li>
+
+              <li><a href="#">Experiences</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <button class="nav-search" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="signup.html" class="btn-signup"
+              ><i class="fa-regular fa-user"></i> Sign Up</a
+            >
+          </div>
+        </div>
+      </div>
+<div class="page">
+
+  <!-- sidebar -->
   <aside class="sidebar">
-    <a href="index.html" class="brand"><img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better."></a>
-    <nav class="menu">
+    <a href="index.html" class="logo"><img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better."></a>
+    <nav class="sidebar-menu">
       <a href="#" class="active"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
       <a href="#"><i class="fa-solid fa-building"></i><span>Property Management</span></a>
       <a href="#"><i class="fa-solid fa-users"></i><span>User Management</span></a>
@@ -25,23 +127,23 @@
       <a href="#"><i class="fa-solid fa-file-lines"></i><span>System Logs</span></a>
       <a href="#"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
     </nav>
-    <div class="sidebar-art"><div class="pattern"></div></div>
+    <div class="sidebar-art"></div>
   </aside>
 
-  <!-- ============ MAIN ============ -->
-  <main class="main">
+  <!-- main content -->
+  <main class="main-content">
 
     <header class="topbar">
-      <div class="title">
-        <span class="shield"><i class="fa-solid fa-shield"></i><i class="fa-solid fa-check"></i></span>
+      <div class="page-title">
+        <span class="admin-badge"><i class="fa-solid fa-shield"></i><i class="fa-solid fa-check"></i></span>
         <div>
           <h1>Administrator Dashboard</h1>
           <p>Manage and monitor the StayScape platform</p>
         </div>
       </div>
-      <div class="user-area">
-        <button class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><b>3</b></button>
-        <div class="user">
+      <div class="header-user">
+        <button class="notification-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><b>3</b></button>
+        <div class="user-menu">
           <img src="images/avatar.jpg" alt="Abebe Kebede">
           <div><strong>Abebe Kebede</strong><small>Administrator</small></div>
           <i class="fa-solid fa-chevron-down"></i>
@@ -49,49 +151,49 @@
       </div>
     </header>
 
-    <section class="welcome">
+    <section class="welcome-message">
       <h2>Welcome, Abebe!</h2>
       <p>Here's what's happening on <span>StayScape</span> today.</p>
     </section>
 
-    <!-- Stats -->
-    <section class="stats">
-      <article class="card stat">
-        <span class="ic bg-g"><i class="fa-solid fa-users"></i></span>
-        <div><p>Total Users</p><strong>12,450</strong> <em class="up"><i class="fa-solid fa-arrow-up"></i> 8%</em></div>
-        <i class="fa-solid fa-users wm"></i>
+    <!-- stats -->
+    <section class="stats-grid">
+      <article class="card stat-card">
+        <span class="icon-box bg-green"><i class="fa-solid fa-users"></i></span>
+        <div><p>Total Users</p><strong>12,450</strong> <em class="trend-up"><i class="fa-solid fa-arrow-up"></i> 8%</em></div>
+        <i class="fa-solid fa-users watermark-icon"></i>
       </article>
-      <article class="card stat">
-        <span class="ic bg-b"><i class="fa-solid fa-house"></i></span>
-        <div><p>Total Properties</p><strong>842</strong> <em class="up"><i class="fa-solid fa-arrow-up"></i> 6%</em></div>
-        <i class="fa-solid fa-building wm"></i>
+      <article class="card stat-card">
+        <span class="icon-box bg-blue"><i class="fa-solid fa-house"></i></span>
+        <div><p>Total Properties</p><strong>842</strong> <em class="trend-up"><i class="fa-solid fa-arrow-up"></i> 6%</em></div>
+        <i class="fa-solid fa-building watermark-icon"></i>
       </article>
-      <article class="card stat">
-        <span class="ic bg-y"><i class="fa-solid fa-calendar-days"></i></span>
-        <div><p>Total Bookings</p><strong>18,720</strong> <em class="up"><i class="fa-solid fa-arrow-up"></i> 12%</em></div>
-        <i class="fa-solid fa-calendar-days wm"></i>
+      <article class="card stat-card">
+        <span class="icon-box bg-yellow"><i class="fa-solid fa-calendar-days"></i></span>
+        <div><p>Total Bookings</p><strong>18,720</strong> <em class="trend-up"><i class="fa-solid fa-arrow-up"></i> 12%</em></div>
+        <i class="fa-solid fa-calendar-days watermark-icon"></i>
       </article>
-      <article class="card stat">
-        <span class="ic bg-g"><i class="fa-solid fa-hourglass-half"></i></span>
-        <div><p>Pending Approvals</p><strong>37</strong> <em class="down"><i class="fa-solid fa-arrow-down"></i> 5%</em></div>
-        <i class="fa-regular fa-clock wm"></i>
+      <article class="card stat-card">
+        <span class="icon-box bg-green"><i class="fa-solid fa-hourglass-half"></i></span>
+        <div><p>Pending Approvals</p><strong>37</strong> <em class="trend-down"><i class="fa-solid fa-arrow-down"></i> 5%</em></div>
+        <i class="fa-regular fa-clock watermark-icon"></i>
       </article>
     </section>
 
-    <!-- Chart + destinations -->
-    <section class="row1">
+    <!-- chart and top destinations -->
+    <section class="overview-row">
       <article class="card">
-        <div class="head">
+        <div class="card-header">
           <h3><i class="fa-solid fa-chart-line"></i> Platform Overview</h3>
           <select aria-label="Time range"><option>Last 30 Days</option><option>Last 7 Days</option><option>Last 90 Days</option></select>
         </div>
-        <div class="legend">
+        <div class="chart-legend">
           <span><i class="fa-solid fa-circle" style="color:#14532d"></i> Users</span>
           <span><i class="fa-solid fa-circle" style="color:#e8a317"></i> Bookings</span>
         </div>
-        <svg class="chart" viewBox="0 0 740 210" role="img" aria-label="Users and bookings, last 30 days">
+        <svg class="overview-chart" viewBox="0 0 740 210" role="img" aria-label="Users and bookings, last 30 days">
           <defs>
-            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#14532d" stop-opacity=".18"/>
               <stop offset="1" stop-color="#14532d" stop-opacity="0"/>
             </linearGradient>
@@ -107,7 +209,7 @@
             <text x="60" y="195">Nov 1</text><text x="220" y="195">Nov 7</text><text x="380" y="195">Nov 14</text>
             <text x="540" y="195">Nov 21</text><text x="700" y="195">Nov 30</text>
           </g>
-          <polygon fill="url(#area)" points="60,170 60,102 140,74 220,54 300,63 380,44 460,64 540,29 620,45 700,37 700,170"/>
+          <polygon fill="url(#chartFill)" points="60,170 60,102 140,74 220,54 300,63 380,44 460,64 540,29 620,45 700,37 700,170"/>
           <polyline fill="none" stroke="#14532d" stroke-width="2.5" points="60,102 140,74 220,54 300,63 380,44 460,64 540,29 620,45 700,37"/>
           <polyline fill="none" stroke="#e8a317" stroke-width="2.5" points="60,138 140,118 220,112 300,122 380,106 460,116 540,82 620,91 700,83"/>
           <g fill="#14532d" stroke="#fff" stroke-width="1.5">
@@ -124,74 +226,157 @@
       </article>
 
       <article class="card">
-        <div class="head">
+        <div class="card-header">
           <h3><i class="fa-solid fa-location-dot"></i> Top Destinations</h3>
           <a href="#">View All <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <ul class="dest">
-          <li><img src="images/addis-ababa.jpg" alt="Addis Ababa"><strong>Addis Ababa</strong><span>4,850 bookings</span><span class="bar"><b style="width:73%"></b></span><em>26%</em></li>
-          <li><img src="images/lalibela.jpg" alt="Lalibela"><strong>Lalibela</strong><span>3,420 bookings</span><span class="bar"><b class="gold" style="width:51%"></b></span><em>18%</em></li>
-          <li><img src="images/bahir-dar.jpg" alt="Bahir Dar"><strong>Bahir Dar</strong><span>3,100 bookings</span><span class="bar"><b style="width:48%"></b></span><em>17%</em></li>
-          <li><img src="images/gondar.jpg" alt="Gondar"><strong>Gondar</strong><span>2,750 bookings</span><span class="bar"><b class="gold" style="width:42%"></b></span><em>15%</em></li>
-          <li><img src="images/hawassa.jpg" alt="Hawassa"><strong>Hawassa</strong><span>2,200 bookings</span><span class="bar"><b style="width:34%"></b></span><em>12%</em></li>
+        <ul class="destination-list">
+          <li><img src="images/addis-ababa.jpg" alt="Addis Ababa"><strong>Addis Ababa</strong><span>4,850 bookings</span><span class="progress-bar"><b style="width:73%"></b></span><em>26%</em></li>
+          <li><img src="images/lalibela.jpg" alt="Lalibela"><strong>Lalibela</strong><span>3,420 bookings</span><span class="progress-bar"><b class="gold" style="width:51%"></b></span><em>18%</em></li>
+          <li><img src="images/bahir-dar.jpg" alt="Bahir Dar"><strong>Bahir Dar</strong><span>3,100 bookings</span><span class="progress-bar"><b style="width:48%"></b></span><em>17%</em></li>
+          <li><img src="images/gondar.jpg" alt="Gondar"><strong>Gondar</strong><span>2,750 bookings</span><span class="progress-bar"><b class="gold" style="width:42%"></b></span><em>15%</em></li>
+          <li><img src="images/hawassa.jpg" alt="Hawassa"><strong>Hawassa</strong><span>2,200 bookings</span><span class="progress-bar"><b style="width:34%"></b></span><em>12%</em></li>
         </ul>
       </article>
     </section>
 
-    <!-- Activities, approvals, quick actions -->
-    <section class="row2">
+    <!-- activities, approvals, quick actions -->
+    <section class="activity-row">
       <article class="card">
-        <div class="head">
+        <div class="card-header">
           <h3><i class="fa-solid fa-bolt"></i> Recent Activities</h3>
           <a href="#">View All <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <ul class="activity">
-          <li><span class="dot bg-g"><i class="fa-solid fa-bed"></i></span><p>New booking for Blue Nile Resort</p><time>2 min ago</time></li>
-          <li><span class="dot bg-b"><i class="fa-solid fa-house"></i></span><p>New property submitted: Lalibela Lodge</p><time>5 min ago</time></li>
-          <li><span class="dot bg-g"><i class="fa-solid fa-user"></i></span><p>New user registered: Getachew Alemu</p><time>8 min ago</time></li>
-          <li><span class="dot bg-y"><i class="fa-solid fa-star"></i></span><p>New review for SkyLine Hotel</p><time>12 min ago</time></li>
+        <ul class="activity-list">
+          <li><span class="activity-icon bg-green"><i class="fa-solid fa-bed"></i></span><p>New booking for Blue Nile Resort</p><time>2 min ago</time></li>
+          <li><span class="activity-icon bg-blue"><i class="fa-solid fa-house"></i></span><p>New property submitted: Lalibela Lodge</p><time>5 min ago</time></li>
+          <li><span class="activity-icon bg-green"><i class="fa-solid fa-user"></i></span><p>New user registered: Getachew Alemu</p><time>8 min ago</time></li>
+          <li><span class="activity-icon bg-yellow"><i class="fa-solid fa-star"></i></span><p>New review for SkyLine Hotel</p><time>12 min ago</time></li>
         </ul>
       </article>
 
       <article class="card">
-        <div class="head">
+        <div class="card-header">
           <h3><i class="fa-solid fa-circle-check"></i> Pending Property Approvals</h3>
           <a href="#">View All <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <div class="approval">
+        <div class="approval-item">
           <img src="images/abeba-hotel.jpg" alt="Abeba Hotel">
           <div>
             <h4>Abeba Hotel</h4>
-            <p class="loc"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
-            <p class="rate"><i class="fa-solid fa-star"></i> 4.5 <span>(24 reviews)</span></p>
-            <div class="actions">
-              <button class="btn ok"><i class="fa-solid fa-check"></i> Approve</button>
-              <button class="btn no"><i class="fa-solid fa-xmark"></i> Reject</button>
+            <p class="location"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
+            <p class="rating"><i class="fa-solid fa-star"></i> 4.5 <span>(24 reviews)</span></p>
+            <div class="approval-actions">
+              <button class="btn btn-approve"><i class="fa-solid fa-check"></i> Approve</button>
+              <button class="btn btn-reject"><i class="fa-solid fa-xmark"></i> Reject</button>
             </div>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="head"><h3><i class="fa-solid fa-rocket"></i> Quick Actions</h3></div>
-        <div class="tiles">
-          <a href="#" class="tile"><i class="fa-solid fa-bed"></i>Manage Properties</a>
-          <a href="#" class="tile"><i class="fa-solid fa-users"></i>Manage Users</a>
-          <a href="#" class="tile"><i class="fa-solid fa-chart-line"></i>View Reports</a>
-          <a href="#" class="tile"><i class="fa-solid fa-gear"></i>System Settings</a>
+        <div class="card-header"><h3><i class="fa-solid fa-rocket"></i> Quick Actions</h3></div>
+        <div class="quick-actions">
+          <a href="#" class="quick-action"><i class="fa-solid fa-bed"></i>Manage Properties</a>
+          <a href="#" class="quick-action"><i class="fa-solid fa-users"></i>Manage Users</a>
+          <a href="#" class="quick-action"><i class="fa-solid fa-chart-line"></i>View Reports</a>
+          <a href="#" class="quick-action"><i class="fa-solid fa-gear"></i>System Settings</a>
         </div>
       </article>
     </section>
   </main>
 
-  <!-- ============ BOTTOM BAND ============ -->
-  <footer class="page-footer">
-    <p>StayScape &nbsp;•&nbsp; Ethiopian Hospitality at its Best</p>
-    <p class="motto">Discover Ethiopia &nbsp;•&nbsp; Stay Better with StayScape</p>
-    <svg class="skyline" viewBox="0 0 300 60" fill="#0b3a26" aria-hidden="true">
-      <path d="M0 60V40h20V28h14v32h16V18h12v42h18V34h22v26h14V22h10v38h20V30h18v30h26V12l4-6 4 6v48h20V36h24v24z"/>
-    </svg>
-  </footer>
+ <footer class="site-footer">
+
+  <div class="footer-container">
+
+    <!-- Newsletter card -->
+    <div class="footer-newsletter">
+      <div>
+        <h3>Get the best stays across Ethiopia</h3>
+        <p>Subscribe for hotel deals, destination guides and travel tips.</p>
+      </div>
+      <form class="newsletter-form" action="#">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+      </form>
+    </div>
+
+    <!-- Main columns -->
+    <div class="footer-grid">
+
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape logo">
+        </a>
+        <p>Explore, book and experience Ethiopia. Find the perfect hotel and enjoy true Ethiopian hospitality.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Hotels</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Experiences</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Booking Guide</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Bole Road, Addis Ababa, Ethiopia</li>
+          <li><i class="fa-solid fa-phone"></i> +251 11 123 4567</li>
+          <li><i class="fa-solid fa-envelope"></i> support@stayscape.com</li>
+          <li><i class="fa-solid fa-clock"></i> 24/7 Customer Support</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 StayScape. All rights reserved.</p>
+
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookies</a>
+        <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
 </div>
 </body>
 </html>
