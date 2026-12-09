@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>StayScape | Hotel Manager Dashboard</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/c537b4d8ee.js" crossorigin="anonymous"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+     <!-- Shared CSS -->
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+
+  <!-- Page CSS -->
+    <link rel="stylesheet" href="../css/hotel-manager.css" />
+  </head>
+
+  <body id="top">
+   <!-- Shared Navbar -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo">
+          <img
+            src="../StayScape Ethiopia Travel Logo.png"
+            alt="StayScape home style logo"
+            onerror="
+              if (!this.dataset.step) {
+                this.dataset.step = '1';
+                this.src = '../images/StayScape Ethiopia Travel Logo.png';
+              } else if (this.dataset.step === '1') {
+                this.dataset.step = '2';
+                this.src = 'StayScape Ethiopia Travel Logo.png';
+              }
+            "
+          />
+        </a>
+
+        <nav class="nav-links">
+          <a href="../index.html" id="active-link">Home</a>
+          <a href="../pages/hotel-listing.html">Hotels</a>
+          <a href="#">Destinations</a>
+          <a href="#">Experiences</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+          <i class="fa-solid fa-magnifying-glass" id="icon-search"></i>
+          <a href="../pages/login.html" class="btn btn-secondary">Login</a>
+          <a href="../pages/login.html" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i>
+            Sign Up
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <img
+              src="../StayScape Ethiopia Travel Logo.png"
+              alt="StayScape — Explore Ethiopia. Stay Better."
+              class="sidebar-logo-img"
+              onerror="
+                if (!this.dataset.step) {
+                  this.dataset.step = '1';
+                  this.src = '../images/StayScape Ethiopia Travel Logo.png';
+                } else if (this.dataset.step === '1') {
+                  this.dataset.step = '2';
+                  this.src = 'StayScape Ethiopia Travel Logo.png';
+                }
+              "
+            />
+          </div>
+
+          <nav class="side-nav">
+            <a href="#" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="#"><i class="fa-solid fa-building"></i> Rooms</a>
+            <a href="#"><i class="fa-solid fa-calendar-days"></i> Reservations</a>
+            <a href="#"><i class="fa-solid fa-users"></i> Guests</a>
+            <a href="#"><i class="fa-solid fa-hotel"></i> Hotel Profile</a>
+            <a href="#"><i class="fa-solid fa-chart-column"></i> Reports</a>
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="profile">
+            <img
+              src="../images/hijabi-manager.jpg"
+              alt="Firdos Mohammed"
+              onerror="
+                if (!this.dataset.step) {
+                  this.dataset.step = '1';
+                  this.src = '../hijabi-manager.jpg';
+                } else if (this.dataset.step === '1') {
+                  this.dataset.step = '2';
+                  this.src = 'hijabi-manager.jpg';
+                }
+              "
+            />
+            <div>
+              <strong>Firdos Mohammed</strong>
+              <small>Hotel Manager</small>
+            </div>
+          </div>
+          <a href="#" class="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+      </aside>
+
+     <!-- Main Content -->
+      <main class="dashboard-main">
+        <header class="topbar">
+          <div class="title-group">
+            <span class="title-icon"><i class="fa-solid fa-hotel"></i></span>
+            <div>
+              <h1>Hotel Manager Dashboard</h1>
+              <p class="resort-subtitle">Blue Nile Resort – Bahir Dar</p>
+            </div>
+          </div>
+
+          <div class="top-right">
+            <span class="bell" title="Notifications">
+              <i class="fa-regular fa-bell"></i>
+              <small>2</small>
+            </span>
+            <span class="date">
+              <i class="fa-regular fa-calendar"></i> Sun, Dec 7, 2026 <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="banner">
+          <div>
+            <h2>Welcome, Firdos!</h2>
+            <p>Manage your hotel, rooms and reservations efficiently.</p>
+          </div>
+          <span class="rating"><i class="fa-solid fa-star"></i> 4.6 (98 reviews)</span>
+        </section>
+
+        <!-- 4 KPI Cards -->
+        <section class="grid-4">
+          <div class="card kpi">
+            <span class="icon green"><i class="fa-solid fa-bed"></i></span>
+            <div class="kpi-text">
+              <small>Total Rooms</small>
+              <h3>48 <span class="up">↑ 2%</span></h3>
+            </div>
+            <i class="fa-solid fa-bed kpi-watermark" aria-hidden="true"></i>
+          </div>
+
+          <div class="card kpi">
+            <span class="icon green"><i class="fa-solid fa-check"></i></span>
+            <div class="kpi-text">
+              <small>Available Rooms</small>
+              <h3>32 <span class="up">↑ 5%</span></h3>
+            </div>
+            <i class="fa-solid fa-key kpi-watermark" aria-hidden="true"></i>
+          </div>
+
+          <div class="card kpi">
+            <span class="icon brown"><i class="fa-solid fa-bed"></i></span>
+            <div class="kpi-text">
+              <small>Occupied Rooms</small>
+              <h3>16 <span class="down">↓ 2%</span></h3>
+            </div>
+            <i class="fa-solid fa-door-closed kpi-watermark" aria-hidden="true"></i>
+          </div>
+
+          <div class="card kpi">
+            <span class="icon green"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <div class="kpi-text">
+              <small>Total Revenue</small>
+              <h3>ETB 245,600 <span class="up">↑ 8%</span></h3>
+            </div>
+            <i class="fa-solid fa-sack-dollar kpi-watermark" aria-hidden="true"></i>
+          </div>
+        </section>
+
+        <!-- Check-ins & Check-outs -->
+        <section class="grid-2 mid-section">
+          <div class="card mid-card">
+            <div class="card-head">
+              <h3><i class="fa-regular fa-calendar-check head-ico"></i> Upcoming Check-ins</h3>
+              <a href="#">View All →</a>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Guest Name</th><th>Room</th><th>Check-in</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Abebe Kebede</td><td>101</td><td>Dec 7, 2026</td><td><span class="badge green">Confirmed</span></td></tr>
+                <tr><td>Mekdes Alemu</td><td>203</td><td>Dec 7, 2026</td><td><span class="badge green">Confirmed</span></td></tr>
+                <tr><td>Daniel Girma</td><td>305</td><td>Dec 8, 2026</td><td><span class="badge yellow">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card mid-card">
+            <div class="card-head">
+              <h3><i class="fa-regular fa-calendar-minus head-ico"></i> Upcoming Check-outs</h3>
+              <a href="#">View All →</a>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Guest Name</th><th>Room</th><th>Check-out</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Fitsum Alemu</td><td>102</td><td>Dec 7, 2026</td><td><span class="badge red">Due Today</span></td></tr>
+                <tr><td>Selamawit Desta</td><td>204</td><td>Dec 7, 2026</td><td><span class="badge red">Due Today</span></td></tr>
+                <tr><td>Tadesse Worku</td><td>306</td><td>Dec 8, 2026</td><td><span class="badge green">Upcoming</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Chart & Recent Activities -->
+        <section class="grid-2 mid-section">
+          <div class="card mid-card">
+            <div class="card-head">
+              <h3><i class="fa-solid fa-chart-line head-ico"></i> Hotel Performance</h3>
+              <div class="tabs">
+                <button class="active">7D</button>
+                <button>30D</button>
+                <button>3M</button>
+                <button>1Y</button>
+              </div>
+            </div>
+
+            <p class="legend">
+              <i class="fa-solid fa-circle dot-green"></i> Bookings &nbsp;&nbsp;
+              <i class="fa-solid fa-circle dot-gold"></i> Revenue (ETB)
+            </p>
+
+            <div class="chart-wrap">
+              <div class="y-axis left">
+                <span>30</span>
+                <span>20</span>
+                <span>10</span>
+                <span>0</span>
+              </div>
+
+              <div class="chart">
+                <svg viewBox="0 0 700 130" preserveAspectRatio="none">
+                  <line x1="0" y1="20" x2="700" y2="20" stroke="#E5DDCF" stroke-width="1" />
+                  <line x1="0" y1="53" x2="700" y2="53" stroke="#E5DDCF" stroke-width="1" />
+                  <line x1="0" y1="86" x2="700" y2="86" stroke="#E5DDCF" stroke-width="1" />
+                  <line x1="0" y1="118" x2="700" y2="118" stroke="#E5DDCF" stroke-width="1" />
+
+                  <polyline
+                    fill="none"
+                    stroke="#C69B45"
+                    stroke-width="3"
+                    points="50,62 150,24 250,58 350,46 450,74 550,36 650,44"
+                  />
+                  <circle cx="50" cy="62" r="4.5" fill="#C69B45" />
+                  <circle cx="150" cy="24" r="4.5" fill="#C69B45" />
+                  <circle cx="250" cy="58" r="4.5" fill="#C69B45" />
+                  <circle cx="350" cy="46" r="4.5" fill="#C69B45" />
+                  <circle cx="450" cy="74" r="4.5" fill="#C69B45" />
+                  <circle cx="550" cy="36" r="4.5" fill="#C69B45" />
+                  <circle cx="650" cy="44" r="4.5" fill="#C69B45" />
+                </svg>
+
+                <div class="bars">
+                  <div><i style="height:36%"></i><span>Dec 1</span></div>
+                  <div><i style="height:64%"></i><span>Dec 2</span></div>
+                  <div><i style="height:40%"></i><span>Dec 3</span></div>
+                  <div><i style="height:48%"></i><span>Dec 4</span></div>
+                  <div><i style="height:30%"></i><span>Dec 5</span></div>
+                  <div><i style="height:54%"></i><span>Dec 6</span></div>
+                  <div><i style="height:56%"></i><span>Dec 7</span></div>
+                </div>
+              </div>
+
+              <div class="y-axis right">
+                <span>300K</span>
+                <span>200K</span>
+                <span>100K</span>
+                <span>0K</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mid-card">
+            <div class="card-head">
+              <h3><i class="fa-regular fa-bell head-ico"></i> Recent Activities</h3>
+              <a href="#">View All →</a>
+            </div>
+            <ul class="activities">
+              <li>
+                <span class="act-left">
+                  <span class="act-ico green"><i class="fa-regular fa-calendar-plus"></i></span>
+                  <span>New reservation from <b>Selamawit Desta</b></span>
+                </span>
+                <small>2 hours ago</small>
+              </li>
+              <li>
+                <span class="act-left">
+                  <span class="act-ico blue"><i class="fa-solid fa-door-open"></i></span>
+                  <span>Check-in completed for <b>Room 102</b></span>
+                </span>
+                <small>3 hours ago</small>
+              </li>
+              <li>
+                <span class="act-left">
+                  <span class="act-ico gold"><i class="fa-solid fa-pen-to-square"></i></span>
+                  <span><b>Room 203</b> updated</span>
+                </span>
+                <small>5 hours ago</small>
+              </li>
+              <li>
+                <span class="act-left">
+                  <span class="act-ico teal"><i class="fa-regular fa-credit-card"></i></span>
+                  <span>Payment received: <b>ETB 4,500</b></span>
+                </span>
+                <small>6 hours ago</small>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Shared Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-newsletter">
+          <div>
+            <h3>Get the best stays across Ethiopia</h3>
+            <p>Subscribe for hotel deals, destination guides and travel tips.</p>
+          </div>
+          <form class="newsletter-form" action="#">
+            <input type="email" placeholder="Enter your email address" required />
+            <button type="submit"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a href="../index.html" class="footer-logo">
+              <img
+                src="../StayScape Ethiopia Travel Logo.png"
+                alt="StayScape footer logo"
+                onerror="
+                  if (!this.dataset.step) {
+                    this.dataset.step = '1';
+                    this.src = '../images/StayScape Ethiopia Travel Logo.png';
+                  } else if (this.dataset.step === '1') {
+                    this.dataset.step = '2';
+                    this.src = 'StayScape Ethiopia Travel Logo.png';
+                  }
+                "
+              />
+            </a>
+            <p>
+            Explore, book and experience Ethiopia. Find the perfect hotel and enjoy true Ethiopian
+              hospitality.
+            </p>
+             <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+              <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Hotels</a></li>
+              <li><a href="#">Destinations</a></li>
+              <li><a href="#">Experiences</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Booking Guide</a></li>
+              <li><a href="#">Cancellation Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul class="footer-contact">
+              <li><i class="fa-solid fa-location-dot"></i> Bole Road, Addis Ababa, Ethiopia</li>
+              <li><i class="fa-solid fa-phone"></i> +251 11 123 4567</li>
+              <li><i class="fa-solid fa-envelope"></i> support@stayscape.com</li>
+              <li><i class="fa-solid fa-clock"></i> 24/7 Customer Support</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 StayScape. All rights reserved.</p>
+
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookies</a>
+            <a href="#top" class="back-to-top" aria-label="Back to top">
+              <i class="fa-solid fa-arrow-up"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
