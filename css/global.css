@@ -255,7 +255,6 @@ h4 {
   font-weight: 400;
 }
 
-/* Forms: <div class="form-group"><label>..</label><input class="input"></div> */
 .form-group {
   display: grid;
   gap: 6px;
@@ -282,7 +281,6 @@ h4 {
   box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
 }
 
-/* ---------- 5. Utilities ---------- */
 .text-center {
   text-align: center;
 }
