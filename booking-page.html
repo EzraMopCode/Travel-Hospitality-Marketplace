@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayScape – Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="booking-page.css">
+</head>
+<body>
+
+  
+
+    <header class="site-header">
+      <div class="top-strip"></div>
+
+      <div class="nav-wrap">
+        <a href="index.html" class="nav-logo">
+          <img src="StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better."/>
+     </a>
+
+        <!-- Mobile toggle (pure CSS, no JavaScript needed) -->
+        <input type="checkbox" id="nav-toggle" hidden />
+        <label for="nav-toggle" class="burger" aria-label="Open menu"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+
+        <div class="nav-panel">
+          <nav class="nav-menu" aria-label="Main">
+            <ul>
+              <li><a href="index.html" class="active">Home</a></li>
+
+              <li class="has-sub">
+                <a href="#"
+                  >Destinations <i class="fa-solid fa-chevron-down"></i
+                ></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Addis Ababa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Bahir Dar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Lalibela</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Gondar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Hawassa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Axum</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="has-sub">
+                <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-star"></i> Luxury Hotels</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-umbrella-beach"></i> Resorts</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-mountain-sun"></i> Lodges</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a>
+                  </li>
+                </ul>
+              </li>
+
+              <li><a href="#">Experiences</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <button class="nav-search" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span class="search-text"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span>
+            </button>
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="signup.html" class="btn-signup"
+              ><i class="fa-regular fa-user"></i> Sign Up</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <main class="page">
+
+    
+    <div class="stepper-row">
+      <a href="#" class="back-btn">← Back to Details</a>
+      <ol class="stepper">
+        <li class="step done"><span class="dot">✓</span> Property Details</li>
+        <li class="line"></li>
+        <li class="step current"><span class="dot">2</span> Booking</li>
+        <li class="line"></li>
+        <li class="step"><span class="dot">3</span> Confirmation</li>
+      </ol>
+    </div>
+
+    <div class="layout">
+
+      
+      <section class="left">
+
+        <article class="card hotel-card"> 
+           <img src="addis-sheraton-fountain.jpg" alt="Sheraton Addis">
+          <div class="hotel-info">
+            <div class="title-row">
+              <h1>Sheraton Addis</h1>
+              <span class="rating">★ 5.0 (526 reviews)</span>
+            </div>
+            <p class="location"><span class="pin">📍</span> Addis Ababa, Ethiopia</p>
+            <p class="tagline">Experience world-class hospitality in the heart of Addis Ababa.</p>
+          </div>
+        </article>
+
+        <form class="booking-form" onsubmit="return false">
+
+          <div class="card section">
+            <h2><span class="num">1</span> Your Stay Details</h2>
+            <div class="grid-3">
+              <div class="field-box">
+                <label for="checkin">Check-in Date</label>
+                <div class="input select"><span class="ico">📅</span>
+                  <input id="checkin" type="text" value="Dec 12, 2026"><span class="chev">⌄</span></div>
+              </div>
+              <div class="field-box">
+                <label for="checkout">Check-out Date</label>
+                <div class="input select"><span class="ico">📅</span>
+                  <input id="checkout" type="text" value="Dec 15, 2026"><span class="chev">⌄</span></div>
+              </div>
+              <div class="field-box">
+                <label for="guests">Guests</label>
+                <div class="input select"><span class="ico">👥</span>
+                  <input id="guests" type="text" value="2 Adults"><span class="chev">⌄</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card section">
+            <h2><span class="num">2</span> Guest Information</h2>
+            <div class="grid-2">
+              <div class="field">
+                <label for="name">Full Name <b class="req">*</b></label>
+                <div class="input"><span class="ico"></span><input id="name" type="text" ></div>
+              </div>
+              <div class="field">
+                <label for="email">Email Address <b class="req">*</b></label>
+                <div class="input"><span class="ico">✉</span><input id="email" type="email" ></div>
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number <b class="req">*</b></label>
+                <div class="input"><span class="ico"></span><input id="phone" type="tel" ></div>
+              </div>
+              <div class="field">
+                <label for="requests">Special Requests <span class="opt">(Optional)</span></label>
+                <div class="input"><span class="ico">★</span><input id="requests" type="text" placeholder="e.g. Extra bed, late check-in..."></div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="trust-bar">
+          <div class="trust"><span class="t-ico">🛡</span><div><strong>Secure Booking</strong><small>Your information is safe</small></div></div>
+          <div class="trust"><span class="t-ico">🎧</span><div><strong>24/7 Support</strong><small>We're here to help</small></div></div>
+          <div class="trust"><span class="t-ico">♡</span><div><strong>Best Price Guarantee</strong><small>Book with confidence</small></div></div>
+          <div class="trust"><span class="t-ico">🗺</span><div><strong>Proudly Ethiopian</strong><small>Supporting local tourism</small></div></div>
+        </div>
+      </section>
+
+      
+      <aside class="summary">
+        <div class="summary-head">🗓 Booking Summary</div>
+        <div class="summary-body">
+
+          <div class="mini-hotel">
+            <img src="addis-sheraton-fountain.jpg" alt="Sheraton Addis">
+            <div>
+              <h3>Sheraton Addis</h3>
+              <span class="rating sm">★ 5.0 (526 reviews)</span>
+              <p class="loc-sm">📍 Addis Ababa, Ethiopia</p>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="room-row">
+            <span class="bed">🛏</span>
+            <div class="room-name"><strong>Deluxe Room</strong><small>1 King Bed • 32 m²</small></div>
+            <div class="room-price"><strong>ETB 6,500</strong><small>/ night</small></div>
+          </div>
+
+          <hr>
+
+          <div class="dates">
+            <div><span>📅</span><div><small>Check-in</small><strong>Dec 12, 2026</strong></div></div>
+            <div class="vr"></div>
+            <div><span>📅</span><div><small>Check-out</small><strong>Dec 15, 2026</strong></div></div>
+          </div>
+          <div class="guests-row"><span>👥</span><div><small>Guests</small><strong>2 Adults</strong></div></div>
+
+          <hr>
+
+          <ul class="price-lines">
+            <li><span>3 Nights × ETB 6,500</span><b>ETB 19,500</b></li>
+            <li><span>Service Fee ⓘ</span><b>ETB 1,000</b></li>
+            <li><span>Tax (15%)</span><b>ETB 3,075</b></li>
+          </ul>
+
+          <div class="total"><span>Total Amount</span><strong>ETB 23,575</strong></div>
+
+          <label class="terms">
+            <input type="checkbox" checked>
+            <span>I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></span>
+          </label>
+
+          <button class="confirm" type="button">🗓 Confirm Booking →</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+    <footer class="site-footer">
+
+  <div class="footer-container">
+
+    <!-- Newsletter card -->
+    <div class="footer-newsletter">
+      <div>
+        <h3>Get the best stays across Ethiopia</h3>
+        <p>Subscribe for hotel deals, destination guides and travel tips.</p>
+      </div>
+      <form class="newsletter-form" action="#">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+      </form>
+    </div>
+
+    <!-- Main columns -->
+    <div class="footer-grid">
+
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="StayScape Ethiopia Travel Logo.png" alt="StayScape logo">
+        </a>
+        <p>Explore, book and experience Ethiopia. Find the perfect hotel and enjoy true Ethiopian hospitality.</p>
+       <!--  <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>-->
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Hotels</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Experiences</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Booking Guide</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Bole Road, Addis Ababa, Ethiopia</li>
+          <li><i class="fa-solid fa-phone"></i> +251 11 123 4567</li>
+          <li><i class="fa-solid fa-envelope"></i> support@stayscape.com</li>
+          <li><i class="fa-solid fa-clock"></i> 24/7 Customer Support</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 StayScape. All rights reserved.</p>
+
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookies</a>
+        <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+</body>
+</html>
