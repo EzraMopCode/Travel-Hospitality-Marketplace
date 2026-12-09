@@ -649,7 +649,7 @@ textarea {
   white-space: nowrap;
 }
 
-/* Responsive */
+ /* Responsive */
 @media (max-width: 900px) {
   .layout,
   .topbar,
