@@ -302,7 +302,7 @@ textarea {
   font-size: 17px;
 }
 
-/* Grids & Cards */
+ /* Grids & Cards */
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
