@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayScape | Host Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/host-dashboard.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+      <header class="site-header">
+      <div class="top-strip"></div>
+
+      <div class="nav-wrap">
+        <a href="index.html" class="nav-logo">
+          <img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better."/>
+     </a>
+
+        <!-- Mobile toggle (pure CSS, no JavaScript needed) -->
+        <input type="checkbox" id="nav-toggle" hidden />
+        <label for="nav-toggle" class="burger" aria-label="Open menu"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+
+        <div class="nav-panel">
+          <nav class="nav-menu" aria-label="Main">
+            <ul>
+              <li><a href="index.html" class="active">Home</a></li>
+
+              <li class="has-sub">
+                <a href="#"
+                  >Destinations <i class="fa-solid fa-chevron-down"></i
+                ></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Addis Ababa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Bahir Dar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Lalibela</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Gondar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Hawassa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Axum</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="has-sub">
+                <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-star"></i> Luxury Hotels</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-umbrella-beach"></i> Resorts</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-mountain-sun"></i> Lodges</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a>
+                  </li>
+                </ul>
+              </li>
+
+              <li><a href="#">Experiences</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <button class="nav-search" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="signup.html" class="btn-signup"
+              ><i class="fa-regular fa-user"></i> Sign Up</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+<div class="layout">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <a href="index.html" class="brand"><img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better."></a>
+    <nav class="menu">
+      <a href="#" class="active"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+      <a href="#"><i class="fa-solid fa-building"></i><span>My Properties</span></a>
+      <a href="#"><i class="fa-solid fa-calendar-days"></i><span>Reservations</span></a>
+      <a href="#"><i class="fa-solid fa-calendar-check"></i><span>Availability</span></a>
+      <a href="#"><i class="fa-solid fa-tag"></i><span>Pricing</span></a>
+      <a href="#"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+      <a href="#"><i class="fa-solid fa-envelope"></i><span>Messages</span></a>
+      <a href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="side-art"></div>
+    <div class="side-user">
+      <div class="who">
+        <img src="../images/user-image.jfif" alt="Abebe Kebede">
+        <div><strong>Abebe Kebede</strong><small>Property Host</small></div>
+      </div>
+      <a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>Host Dashboard</h1>
+          <h2>Good morning, Abebe 👋</h2>
+          <p>Here's what's happening with your properties today.</p>
+        </div>
+        <div class="hero-right">
+          <div class="who-top">
+            <button class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><b>2</b></button>
+            <img src="../images/user-image.jfif" alt="Abebe Kebede"><i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <p class="date"><i class="fa-regular fa-calendar"></i> Sun, Dec 7, 2026</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats">
+      <article class="card stat"><span class="ic"><i class="fa-solid fa-house"></i></span>
+        <div><p>Total Properties</p><strong>3</strong></div><i class="fa-solid fa-house wm"></i></article>
+      <article class="card stat"><span class="ic"><i class="fa-solid fa-calendar-days"></i></span>
+        <div><p>Active Bookings</p><strong>24</strong></div><i class="fa-solid fa-calendar-days wm"></i></article>
+      <article class="card stat"><span class="ic"><i class="fa-solid fa-sack-dollar"></i></span>
+        <div><p>Monthly Revenue</p><strong>ETB 186,500</strong></div><i class="fa-solid fa-chart-line wm"></i></article>
+      <article class="card stat"><span class="ic"><i class="fa-solid fa-star"></i></span>
+        <div><p>Average Rating</p><strong>4.8</strong></div><i class="fa-solid fa-star wm"></i></article>
+    </section>
+
+    <!-- Properties -->
+    <div class="sec-head">
+      <h3><i class="fa-solid fa-building"></i> My Properties</h3><span class="line"></span>
+      <a href="#">View All Properties <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <section class="props">
+      <article class="card prop">
+        <img src="../images/skyline hotel.jpeg" alt="Skyline Hotel Addis">
+        <div class="prop-body">
+          <div class="r"><h4>Skyline Hotel Addis</h4><span class="pill-ok"><i class="fa-solid fa-circle-check"></i> Published</span></div>
+          <div class="r"><div><p class="loc"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
+            <p class="rate"><i class="fa-solid fa-star"></i> <b>4.7</b> (124 reviews)</p></div>
+            <p class="price"><strong>ETB 2,500</strong><small>per night</small></p></div>
+          <div class="btns"><a href="#" class="btn out"><i class="fa-solid fa-pen"></i> Edit</a><a href="#" class="btn solid"><i class="fa-solid fa-calendar-check"></i> Manage</a></div>
+        </div>
+      </article>
+      <article class="card prop">
+        <img src="../images/blue-nile-resort image.jfif" alt="Blue Nile Resort">
+        <div class="prop-body">
+          <div class="r"><h4>Blue Nile Resort</h4><span class="pill-ok"><i class="fa-solid fa-circle-check"></i> Published</span></div>
+          <div class="r"><div><p class="loc"><i class="fa-solid fa-location-dot"></i> Bahir Dar</p>
+            <p class="rate"><i class="fa-solid fa-star"></i> <b>4.6</b> (98 reviews)</p></div>
+            <p class="price"><strong>ETB 3,200</strong><small>per night</small></p></div>
+          <div class="btns"><a href="#" class="btn out"><i class="fa-solid fa-pen"></i> Edit</a><a href="#" class="btn solid"><i class="fa-solid fa-calendar-check"></i> Manage</a></div>
+        </div>
+      </article>
+      <article class="card prop">
+        <img src="../images/maribela hotel.jpg" alt="Lalibela Lodge">
+        <div class="prop-body">
+          <div class="r"><h4>Lalibela Lodge</h4><span class="pill-ok"><i class="fa-solid fa-circle-check"></i> Published</span></div>
+          <div class="r"><div><p class="loc"><i class="fa-solid fa-location-dot"></i> Lalibela</p>
+            <p class="rate"><i class="fa-solid fa-star"></i> <b>4.8</b> (76 reviews)</p></div>
+            <p class="price"><strong>ETB 4,000</strong><small>per night</small></p></div>
+          <div class="btns"><a href="#" class="btn out"><i class="fa-solid fa-pen"></i> Edit</a><a href="#" class="btn solid"><i class="fa-solid fa-calendar-check"></i> Manage</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Reservations + quick actions -->
+    <section class="bottom">
+      <div>
+        <div class="sec-head">
+          <h3><i class="fa-solid fa-calendar-days"></i> Recent Reservations</h3><span class="line"></span>
+          <a href="#">View All Reservations <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Guest</th><th>Property</th><th>Check-in</th><th>Guests</th><th>Status</th><th>Total (ETB)</th></tr></thead>
+            <tbody>
+              <tr><td>Fitsum Alemu</td><td>Skyline Hotel Addis</td><td>Dec 10, 2026</td><td>2</td><td><span class="st ok">Confirmed</span></td><td>ETB 5,000</td></tr>
+              <tr><td>Selamawit Desta</td><td>Blue Nile Resort</td><td>Dec 12, 2026</td><td>2</td><td><span class="st wait">Pending</span></td><td>ETB 6,400</td></tr>
+              <tr><td>Mekonnen Girma</td><td>Lalibela Lodge</td><td>Dec 14, 2026</td><td>4</td><td><span class="st ok">Confirmed</span></td><td>ETB 8,000</td></tr>
+              <tr><td>Hiwet Tadesse</td><td>Skyline Hotel Addis</td><td>Dec 15, 2026</td><td>2</td><td><span class="st no">Cancelled</span></td><td>ETB 5,000</td></tr>
+              <tr><td>Daniel Kebede</td><td>Blue Nile Resort</td><td>Dec 16, 2026</td><td>3</td><td><span class="st ok">Confirmed</span></td><td>ETB 9,600</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="card quick">
+        <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+        <a href="#" class="btn solid"><i class="fa-solid fa-plus"></i> Add New Property</a>
+        <a href="#" class="btn out"><i class="fa-solid fa-calendar-check"></i> Update Availability</a>
+        <a href="#" class="btn out"><i class="fa-solid fa-tag"></i> Manage Prices</a>
+        <div class="avail">
+          <div class="r"><h5><i class="fa-solid fa-chart-simple"></i> Availability Summary</h5><small>Next 30 Days</small></div>
+          <div class="bar"><b style="width:73%"></b></div>
+          <p>73% Available</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <!-- Newsletter card -->
+    <div class="footer-newsletter">
+      <div>
+        <h3>Get the best stays across Ethiopia</h3>
+        <p>Subscribe for hotel deals, destination guides and travel tips.</p>
+      </div>
+      <form class="newsletter-form" action="#">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+      </form>
+    </div>
+
+    <!-- Main columns -->
+    <div class="footer-grid">
+
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape logo">
+        </a>
+        <p>Explore, book and experience Ethiopia. Find the perfect hotel and enjoy true Ethiopian hospitality.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Hotels</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Experiences</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Booking Guide</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Bole Road, Addis Ababa, Ethiopia</li>
+          <li><i class="fa-solid fa-phone"></i> +251 11 123 4567</li>
+          <li><i class="fa-solid fa-envelope"></i> support@stayscape.com</li>
+          <li><i class="fa-solid fa-clock"></i> 24/7 Customer Support</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 StayScape. All rights reserved.</p>
+
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookies</a>
+        <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
