@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayScape - Luxury Stays Across Ethiopia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/hotel-listing.css" />
+</head>
+<body id="top">
+ <header class="site-header">
+      <div class="nav-wrap">
+        <a href="index.html" class="nav-logo">
+          <img
+            src="../images/StayScape Ethiopia Travel Logo.png"
+            alt="StayScape - Explore Ethiopia. Stay Better."
+          />
+        </a>
+
+        <!-- Mobile toggle (pure CSS, no JavaScript needed) -->
+        <input type="checkbox" id="nav-toggle" hidden />
+        <label for="nav-toggle" class="burger" aria-label="Open menu"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+
+        <div class="nav-panel">
+          <nav class="nav-menu" aria-label="Main">
+            <ul>
+              <li><a href="index.html" class="active">Home</a></li>
+
+              <li class="has-sub">
+                <a href="#"
+                  >Destinations <i class="fa-solid fa-chevron-down"></i
+                ></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Addis Ababa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Bahir Dar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Lalibela</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Gondar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Hawassa</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-location-dot"></i> Axum</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="has-sub">
+                <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="sub">
+                  <li>
+                    <a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-star"></i> Luxury Hotels</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-umbrella-beach"></i> Resorts</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fa-solid fa-mountain-sun"></i> Lodges</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a>
+                  </li>
+                </ul>
+              </li>
+
+              <li><a href="./dashboard-portal.html">Dasboard</a></li>
+              <li><a href="./about-us.html">About</a></li>
+              <li><a href="../Pages/contact.html">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <button class="nav-search" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <a href="../Pages/Login-page.html" class="btn-login">Login</a>
+            <a href="../Pages/Login-page.html" class="btn-signup"
+              ><i class="fa-regular fa-user"></i> Sign Up</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <section class="listing-hero">
+    <div class="container hero-content">
+      <h1>Luxury Stays Across Ethiopia</h1>
+      <p>Experience world-class comfort in the heart of Ethiopia.</p>
+      <form class="search-bar" action="hotel-listing.html" method="get">
+        <div class="search-field">
+          <i class="fa-solid fa-location-dot field-icon"></i>
+          <div class="field-text">
+            <label for="dest-select">Destination</label>
+            <select id="dest-select">
+              <option selected>All Ethiopia</option>
+              <option>Addis Ababa</option>
+              <option>Bishoftu</option>
+              <option>Bahir Dar</option>
+              <option>Lalibela</option>
+              <option>Hawassa</option>
+              <option>Gondar</option>
+              <option>Arba Minch</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <i class="fa-regular fa-calendar field-icon"></i>
+          <div class="field-text">
+            <label for="checkin-date">Check In</label>
+            <input id="checkin-date" type="date" value="2026-12-12" />
+          </div>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <i class="fa-regular fa-calendar field-icon"></i>
+          <div class="field-text">
+            <label for="checkout-date">Check Out</label>
+            <input id="checkout-date" type="date" value="2026-12-15" />
+          </div>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <i class="fa-solid fa-user-group field-icon"></i>
+          <div class="field-text">
+            <label for="guests-select">Guests</label>
+            <select id="guests-select">
+              <option selected>2 Adults</option>
+              <option>1 Adult</option>
+              <option>2 Adults, 1 Child</option>
+              <option>4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary search-submit"><i class="fa-solid fa-magnifying-glass"></i> Search Hotels</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container section">
+    <div class="listing-topbar">
+      <div>
+        <h2>Explore Our Luxury Hotels</h2>
+        <p class="subtitle">Discover premium stays across Ethiopia</p>
+      </div>
+      <div class="listing-controls">
+        <div class="sort-box">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option selected>Most Popular</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Highest Rated</option>
+          </select>
+        </div>
+        <div class="view-toggle" aria-label="View Mode">
+          <button type="button" class="view-btn active" aria-label="Grid View"><i class="fa-solid fa-border-all"></i></button>
+          <button type="button" class="view-btn" aria-label="List View"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-grid">
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600" alt="Sheraton Addis" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 5.0 (526 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Sheraton Addis</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Sheraton Addis"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 6,500</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600" alt="Kuriftu Resort & Spa" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 5.0 (412 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Kuriftu Resort &amp; Spa</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Kuriftu Resort & Spa"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Bishoftu</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 5,800</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600" alt="Blue Nile Resort" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.8 (378 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Blue Nile Resort</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Blue Nile Resort"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Bahir Dar</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 5,500</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600" alt="Hyatt Regency Addis Ababa" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7 (340 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Hyatt Regency Addis Ababa</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Hyatt Regency Addis Ababa"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 7,000</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600" alt="Maribela Hotel" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7 (289 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Maribela Hotel</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Maribela Hotel"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Lalibela</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 5,000</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="Haile Resort Hawassa" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7 (275 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Haile Resort Hawassa</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Haile Resort Hawassa"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Hawassa</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 5,500</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600" alt="Goha Hotel" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.6 (247 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Goha Hotel</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Goha Hotel"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Gondar</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 4,800</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600" alt="Arba Minch Resort" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.6 (231 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Arba Minch Resort</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Arba Minch Resort"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Arba Minch</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 4,500</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hotel-card">
+        <div class="hotel-thumb">
+          <img src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=600" alt="Capital Hotel and Spa" />
+          <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.5 (209 reviews)</span>
+        </div>
+        <div class="hotel-info">
+          <div class="hotel-top-row">
+            <h3>Capital Hotel and Spa</h3>
+            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Capital Hotel and Spa"><i class="fa-regular fa-heart"></i></a>
+          </div>
+          <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
+          <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="hotel-bottom-row">
+            <p class="hotel-price"><strong>ETB 6,000</strong> / night</p>
+            <a href="property-details.html" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <nav class="pagination" aria-label="Pagination">
+      <a href="hotel-listing.html" class="page-btn" aria-label="Previous Page">←</a>
+      <a href="hotel-listing.html" class="page-btn active">1</a>
+      <a href="hotel-listing.html" class="page-btn">2</a>
+      <a href="hotel-listing.html" class="page-btn">3</a>
+      <a href="hotel-listing.html" class="page-btn">4</a>
+      <a href="hotel-listing.html" class="page-btn">5</a>
+      <a href="hotel-listing.html" class="page-btn" aria-label="Next Page">→</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-newsletter">
+        <div>
+          <h3>Get the best stays across Ethiopia</h3>
+          <p>Subscribe for hotel deals, destination guides and travel tips.</p>
+        </div>
+        <form class="newsletter-form" action="#">
+          <input type="email" placeholder="Enter your email address" required />
+          <button type="submit"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="../index.html" class="footer-logo">
+            <img src="../images/StayScape Ethiopia Travel dark-Logo.png" alt="footer-logo" />
+          </a>
+          <p>Explore, book and experience Ethiopia. Find the perfect hotel and enjoy true Ethiopian hospitality.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="hotel-listing.html">Hotels</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Experiences</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Booking Guide</a></li>
+            <li><a href="#">Cancellation Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot"></i> Bole Road, Addis Ababa, Ethiopia</li>
+            <li><i class="fa-solid fa-phone"></i> +251 11 123 4567</li>
+            <li><i class="fa-solid fa-envelope"></i> support@stayscape.com</li>
+            <li><i class="fa-solid fa-clock"></i> 24/7 Customer Support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StayScape. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookies</a>
+          <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
