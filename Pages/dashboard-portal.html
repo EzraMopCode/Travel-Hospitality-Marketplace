@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayScape | Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard-portal.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+</head>
+<body>
+<!-- Photos are free Pexels stock images loaded by URL (swap for your own later).
+     Only images/logo.png must exist in your project. -->
+
+<!-- ============ NAV ============ -->
+<header class="site-header">
+  <div class="top-strip"></div>
+
+  <div class="nav-wrap">
+    <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="StayScape - Explore Ethiopia. Stay Better."></a>
+
+    <!-- Mobile toggle (pure CSS, no JavaScript needed) -->
+    <input type="checkbox" id="nav-toggle" hidden>
+    <label for="nav-toggle" class="burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></label>
+
+    <div class="nav-panel">
+      <nav class="nav-menu" aria-label="Main">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+
+          <li class="has-sub">
+            <a href="#">Destinations <i class="fa-solid fa-chevron-down"></i></a>
+            <ul class="sub">
+              <li><a href="#"><i class="fa-solid fa-location-dot"></i> Addis Ababa</a></li>
+              <li><a href="#"><i class="fa-solid fa-location-dot"></i> Bahir Dar</a></li>
+              <li><a href="#"><i class="fa-solid fa-location-dot"></i> Lalibela</a></li>
+              <li><a href="#"><i class="fa-solid fa-location-dot"></i> Gondar</a></li>
+              <li><a href="#"><i class="fa-solid fa-location-dot"></i> Hawassa</a></li>
+              <li><a href="#"><i class="fa-solid fa-location-dot"></i> Axum</a></li>
+            </ul>
+          </li>
+
+          <li class="has-sub">
+            <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
+            <ul class="sub">
+              <li><a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a></li>
+              <li><a href="#"><i class="fa-solid fa-star"></i> Luxury Hotels</a></li>
+              <li><a href="#"><i class="fa-solid fa-umbrella-beach"></i> Resorts</a></li>
+              <li><a href="#"><i class="fa-solid fa-mountain-sun"></i> Lodges</a></li>
+              <li><a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#">Experiences</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="signup.html" class="btn-signup"><i class="fa-regular fa-user"></i> Sign Up</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <h1>Welcome to StayScape Portal</h1>
+    <p>Choose your dashboard to manage your StayScape experience.</p>
+    <span class="bar"></span>
+  </section>
+
+  <!-- ============ DASHBOARD CARDS ============ -->
+  <section class="cards">
+    <article class="role-card">
+      <img src="https://images.pexels.com/photos/3978294/pexels-photo-3978294.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Traveler with a backpack overlooking a mountain valley">
+      <span class="ic"><i class="fa-solid fa-suitcase"></i></span>
+      <div class="txt">
+        <h2>Traveler Dashboard</h2>
+        <p>Manage bookings, trips, and reviews.</p>
+        <a href="traveler-dashboard.html" class="open"><span>Open Dashboard</span> <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    <article class="role-card">
+      <img src="https://images.pexels.com/photos/7746911/pexels-photo-7746911.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Wooden house with a garden path surrounded by greenery">
+      <span class="ic"><i class="fa-solid fa-house"></i></span>
+      <div class="txt">
+        <h2>Host Dashboard</h2>
+        <p>Manage properties and reservations.</p>
+        <a href="host-dashboard.html" class="open"><span>Open Dashboard</span> <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    <article class="role-card">
+      <img src="https://images.pexels.com/photos/19963723/pexels-photo-19963723/free-photo-of-apartment-building-and-clear-sky.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern building with balconies under a clear sky">
+      <span class="ic"><i class="fa-solid fa-bed"></i></span>
+      <div class="txt">
+        <h2>Hotel Manager</h2>
+        <p>Manage hotel details, rooms, and bookings.</p>
+        <a href="hotel-manager-dashboard.html" class="open"><span>Open Dashboard</span> <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    <article class="role-card">
+      <img src="https://images.pexels.com/photos/669623/pexels-photo-669623.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Desk with a laptop and analytics charts">
+      <span class="ic shield"><i class="fa-solid fa-shield"></i><i class="fa-solid fa-star"></i></span>
+      <div class="txt">
+        <h2>Administrator</h2>
+        <p>Manage users, properties, and platform activities.</p>
+        <a href="admin-dashboard.html" class="open"><span>Open Dashboard</span> <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </article>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot-brand">
+    <a href="index.html" class="foot-logo"><img src="images/logo.png" alt="StayScape"></a>
+  </div>
+  <p class="foot-text">Discover Ethiopia <b>&bull;</b> Stay Better with StayScape</p>
+  <div class="follow">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+</footer>
+
+</body>
+</html>
