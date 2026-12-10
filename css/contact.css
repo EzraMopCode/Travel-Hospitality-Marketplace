@@ -1,0 +1,637 @@
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #1A5338;
+    --dark-green: #06452C;
+    --gold: #C69B45;
+    --cream: #FAF7F2;
+    --light-green: #E7F0DB;
+    --text: #26352D;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    min-height: 85px;
+    padding: 10px 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--cream);
+    border-bottom: 1px solid #E8E0D4;
+}
+
+.logo img {
+    width: 300px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--green);
+}
+
+.nav-links a.active {
+    border-bottom: 3px solid var(--green);
+    padding-bottom: 8px;
+}
+
+.login-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 24px;
+
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--green);
+    color: white;
+}
+
+
+/* =========================
+   CONTACT HERO
+========================= */
+
+.contact-hero {
+    min-height: 310px;
+    padding: 45px 4%;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(250, 247, 242, 1) 0%,
+            rgba(250, 247, 242, 0.95) 32%,
+            rgba(250, 247, 242, 0.2) 65%,
+            rgba(250, 247, 242, 0) 100%
+        ),
+        url('../images/lalibela-contact.jpg');
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    color: var(--dark-green);
+    font-size: 65px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.hero-content h2 {
+    color: var(--green);
+    font-size: 29px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.gold-line {
+    display: block;
+    width: 100px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 5px;
+    margin-top: 18px;
+}
+
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 35px;
+
+    padding: 35px 4% 50px;
+    align-items: start;
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    position: relative;
+    color: var(--green);
+    font-size: 25px;
+    font-weight: 700;
+    padding-left: 18px;
+    margin-bottom: 20px;
+}
+
+.section-heading::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+
+    width: 6px;
+    height: 32px;
+
+    background: var(--gold);
+    border-radius: 5px;
+}
+
+
+/* =========================
+   CONTACT INFORMATION
+========================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.contact-card {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 18px;
+
+    background: #FFFCF7;
+    border: 1px solid #EEE8DD;
+    border-radius: 17px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* CONTACT ICONS */
+
+.contact-icon {
+    flex: 0 0 75px;
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--light-green);
+    color: var(--green);
+
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.contact-details h3 {
+    font-size: 16px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.contact-details p {
+    color: #444;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   SOCIAL MEDIA
+========================= */
+
+.social-section {
+    margin-top: 25px;
+}
+
+.social-section .section-heading {
+    margin-bottom: 8px;
+}
+
+.social-section > p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--green);
+    color: white;
+
+    border-radius: 50%;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--gold);
+    transform: translateY(-4px);
+}
+
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+.contact-form-container {
+    padding: 25px;
+
+    background: #FFFCF7;
+    border: 1px solid #EEE8DD;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form-container .section-heading {
+    margin-bottom: 10px;
+}
+
+.form-description {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+
+/* INPUT FIELDS */
+
+.input-group {
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 0 16px;
+
+    border: 1px solid #D8D8D8;
+    border-radius: 10px;
+
+    background: transparent;
+    transition: 0.3s;
+}
+
+.input-group:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px rgba(26, 83, 56, 0.08);
+}
+
+.input-group > i {
+    color: var(--dark-green);
+    font-size: 17px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #555;
+}
+
+
+/* MESSAGE FIELD */
+
+.message-group {
+    min-height: 120px;
+    align-items: flex-start;
+    padding-top: 15px;
+}
+
+.message-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+
+/* SEND BUTTON */
+
+.send-btn {
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: var(--green);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    min-height: 120px;
+    padding: 20px 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: var(--green);
+    border-top: 5px solid var(--gold);
+    color: white;
+}
+
+.footer-logo img {
+    width: 230px;
+    height: 65px;
+    object-fit: contain;
+
+    background: var(--cream);
+    border-radius: 7px;
+    padding: 4px;
+}
+
+.footer-divider {
+    width: 1px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.footer > p {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.footer > p span {
+    color: var(--gold);
+    margin: 0 10px;
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--cream);
+    color: var(--green);
+
+    border-radius: 50%;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 220px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-information {
+        width: 100%;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        justify-content: space-between;
+        padding: 12px 5%;
+    }
+
+    .logo img {
+        width: 175px;
+        height: 50px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .login-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .contact-hero {
+        min-height: 270px;
+        padding: 35px 6%;
+
+        background:
+            linear-gradient(
+                rgba(250, 247, 242, 0.85),
+                rgba(250, 247, 242, 0.9)
+            ),
+            url('../images/lalibela-contact.jpg');
+
+        background-position: center;
+        background-size: cover;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content h2 {
+        font-size: 22px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .contact-section {
+        padding: 30px 5%;
+        gap: 30px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        min-height: 110px;
+    }
+
+    .contact-form-container {
+        padding: 20px 15px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 15px;
+    }
+
+    .footer-divider {
+        display: none;
+    }
+
+    .footer > p {
+        font-size: 12px;
+    }
+
+}
