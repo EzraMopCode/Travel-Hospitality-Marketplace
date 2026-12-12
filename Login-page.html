@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="Login-page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -29,7 +30,7 @@
         <div class="nav-panel">
           <nav class="nav-menu" aria-label="Main">
             <ul>
-              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html" class="active">Home</a></li>
 
               <li class="has-sub">
                 <a href="#"
@@ -105,7 +106,6 @@
           <div class="nav-actions">
             <button class="nav-search" aria-label="Search">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <span class="search-text"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span>
             </button>
             <a href="login.html" class="btn-login">Login</a>
             <a href="signup.html" class="btn-signup"
@@ -139,9 +139,9 @@
       <div class="auth-card">
         <div class="auth-tabs" role="tablist" aria-label="Account access">
           <button class="tab active" id="loginTab" type="button" role="tab" 
-          aria-selected="true" aria-controls="loginPanel">♟ &nbsp; Login</button>
+          aria-selected="true" aria-controls="loginPanel"> Login</button>
           <button class="tab" id="registerTab" type="button" role="tab" 
-          aria-selected="false" aria-controls="registerPanel">♟ &nbsp; Register</button>
+          aria-selected="false" aria-controls="registerPanel"> Register</button>
         </div>
 
         <div class="form-content" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
