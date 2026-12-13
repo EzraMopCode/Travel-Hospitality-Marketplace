@@ -1,3 +1,10 @@
+:root {
+  --primary: #285744; --primary-dark: #1D4032; --link-color: #1A5338;
+  --white: #FFFFFF; --text: #292D29; --muted: #777777; --border: #E5DDCF;
+  --brown: #654632; --danger: #C94C4C;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px;
+  --shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
 :root { --font-second: 'Inter', Arial, sans-serif; }
 /* keep the README colors inside page content */
 main, .listing-hero { --gold: #C69B45; --cream: #F7F1E6; }
