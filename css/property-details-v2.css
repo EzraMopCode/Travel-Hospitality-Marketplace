@@ -91,3 +91,9 @@ main.section { padding: 32px 30px; }
   .gallery-side { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 110px); }
   .property-meta { flex-wrap: wrap; }
 }
+
+.about-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.property-left .gallery-grid { margin-bottom: 0; }
+@media (max-width: 1024px) {
+  .about-row { grid-template-columns: minmax(0, 1fr); }
+}
