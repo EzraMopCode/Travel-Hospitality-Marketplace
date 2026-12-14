@@ -14,105 +14,28 @@
   <link rel="stylesheet" href="../css/hotel-listing.css" />
 </head>
 <body id="top">
- <header class="site-header">
+  <header class="site-header">
       <div class="nav-wrap">
-        <a href="index.html" class="nav-logo">
-          <img
-            src="../images/StayScape Ethiopia Travel Logo.png"
-            alt="StayScape - Explore Ethiopia. Stay Better."
-          />
+        <a href="../index.html" class="nav-logo">
+          <img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better." />
         </a>
-
-        <!-- Mobile toggle (pure CSS, no JavaScript needed) -->
         <input type="checkbox" id="nav-toggle" hidden />
-        <label for="nav-toggle" class="burger" aria-label="Open menu"
-          ><i class="fa-solid fa-bars"></i
-        ></label>
-
+        <label for="nav-toggle" class="burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></label>
         <div class="nav-panel">
           <nav class="nav-menu" aria-label="Main">
             <ul>
-              <li><a href="index.html" class="active">Home</a></li>
-
-              <li class="has-sub">
-                <a href="#"
-                  >Destinations <i class="fa-solid fa-chevron-down"></i
-                ></a>
-                <ul class="sub">
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Addis Ababa</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Bahir Dar</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Lalibela</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Gondar</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Hawassa</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Axum</a
-                    >
-                  </li>
-                </ul>
-              </li>
-
-              <li class="has-sub">
-                <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
-                <ul class="sub">
-                  <li>
-                    <a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a>
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-star"></i> Luxury Hotels</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-umbrella-beach"></i> Resorts</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-mountain-sun"></i> Lodges</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a>
-                  </li>
-                </ul>
-              </li>
-
-              <li><a href="./dashboard-portal.html">Dasboard</a></li>
+              <li><a href="../index.html">Home</a></li>
+              <li class="has-sub"><a href="#">Destinations <i class="fa-solid fa-chevron-down"></i></a><ul class="sub"><li><a href="#"><i class="fa-solid fa-location-dot"></i> Addis Ababa</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Bahir Dar</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Lalibela</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Gondar</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Hawassa</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Axum</a></li></ul></li>
+              <li class="has-sub"><a href="hotel-listing.html" class="active">Hotels <i class="fa-solid fa-chevron-down"></i></a><ul class="sub"><li><a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a></li><li><a href="#"><i class="fa-solid fa-star"></i> Luxury Hotels</a></li><li><a href="#"><i class="fa-solid fa-umbrella-beach"></i> Resorts</a></li><li><a href="#"><i class="fa-solid fa-mountain-sun"></i> Lodges</a></li><li><a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a></li></ul></li>
+              <li><a href="./dashboard-portal.html">Dashboard</a></li>
               <li><a href="./about-us.html">About</a></li>
-              <li><a href="../Pages/contact.html">Contact</a></li>
+              <li><a href="./contact.html">Contact</a></li>
             </ul>
           </nav>
-
           <div class="nav-actions">
-            <button class="nav-search" aria-label="Search">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-            <a href="../Pages/Login-page.html" class="btn-login">Login</a>
-            <a href="../Pages/Login-page.html" class="btn-signup"
-              ><i class="fa-regular fa-user"></i> Sign Up</a
-            >
+            <button class="nav-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <a href="./Login-page.html" class="btn-login">Login</a>
+            <a href="./Login-page.html" class="btn-signup"><i class="fa-regular fa-user"></i> Sign Up</a>
           </div>
         </div>
       </div>
@@ -120,7 +43,7 @@
 
   <section class="listing-hero">
     <div class="container hero-content">
-      <h1>Luxury Stays Across Ethiopia</h1>
+      <h1>Luxury Stays Across <span class="gold-word">Ethiopia</span></h1>
       <p>Experience world-class comfort in the heart of Ethiopia.</p>
       <form class="search-bar" action="hotel-listing.html" method="get">
         <div class="search-field">
@@ -205,7 +128,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Sheraton Addis</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Sheraton Addis"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Sheraton Addis"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -224,7 +147,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Kuriftu Resort &amp; Spa</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Kuriftu Resort & Spa"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Kuriftu Resort & Spa"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Bishoftu</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -243,7 +166,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Blue Nile Resort</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Blue Nile Resort"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Blue Nile Resort"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Bahir Dar</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -262,7 +185,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Hyatt Regency Addis Ababa</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Hyatt Regency Addis Ababa"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Hyatt Regency Addis Ababa"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -281,7 +204,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Maribela Hotel</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Maribela Hotel"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Maribela Hotel"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Lalibela</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -300,7 +223,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Haile Resort Hawassa</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Haile Resort Hawassa"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Haile Resort Hawassa"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Hawassa</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -319,7 +242,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Goha Hotel</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Goha Hotel"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Goha Hotel"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Gondar</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -338,7 +261,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Arba Minch Resort</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Arba Minch Resort"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Arba Minch Resort"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Arba Minch</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -357,7 +280,7 @@
         <div class="hotel-info">
           <div class="hotel-top-row">
             <h3>Capital Hotel and Spa</h3>
-            <a href="../traveler-dashboard.html" class="fav-btn" aria-label="Save Capital Hotel and Spa"><i class="fa-regular fa-heart"></i></a>
+            <a href="traveler-dashboard.html" class="fav-btn" aria-label="Save Capital Hotel and Spa"><i class="fa-regular fa-heart"></i></a>
           </div>
           <p class="hotel-location"><i class="fa-solid fa-location-dot"></i> Addis Ababa</p>
           <div class="hotel-amenities"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-car"></i><i class="fa-solid fa-utensils"></i><i class="fa-solid fa-person-swimming"></i></div>
@@ -395,7 +318,7 @@
       <div class="footer-grid">
         <div class="footer-col footer-brand">
           <a href="../index.html" class="footer-logo">
-            <img src="../images/StayScape Ethiopia Travel dark-Logo.png" alt="footer-logo" />
+            <img src="../images/StayScape Ethiopia Travel Logo.png" alt="footer-logo" />
           </a>
           <p>Explore, book and experience Ethiopia. Find the perfect hotel and enjoy true Ethiopian hospitality.</p>
           <div class="footer-social">

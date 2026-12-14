@@ -14,105 +14,28 @@
   <link rel="stylesheet" href="../css/property-details.css" />
 </head>
 <body id="top">
-   <header class="site-header">
+  <header class="site-header">
       <div class="nav-wrap">
-        <a href="index.html" class="nav-logo">
-          <img
-            src="../images/StayScape Ethiopia Travel Logo.png"
-            alt="StayScape - Explore Ethiopia. Stay Better."
-          />
+        <a href="../index.html" class="nav-logo">
+          <img src="../images/StayScape Ethiopia Travel Logo.png" alt="StayScape - Explore Ethiopia. Stay Better." />
         </a>
-
-        <!-- Mobile toggle (pure CSS, no JavaScript needed) -->
         <input type="checkbox" id="nav-toggle" hidden />
-        <label for="nav-toggle" class="burger" aria-label="Open menu"
-          ><i class="fa-solid fa-bars"></i
-        ></label>
-
+        <label for="nav-toggle" class="burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></label>
         <div class="nav-panel">
           <nav class="nav-menu" aria-label="Main">
             <ul>
-              <li><a href="index.html" class="active">Home</a></li>
-
-              <li class="has-sub">
-                <a href="#"
-                  >Destinations <i class="fa-solid fa-chevron-down"></i
-                ></a>
-                <ul class="sub">
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Addis Ababa</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Bahir Dar</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Lalibela</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Gondar</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Hawassa</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-location-dot"></i> Axum</a
-                    >
-                  </li>
-                </ul>
-              </li>
-
-              <li class="has-sub">
-                <a href="#">Hotels <i class="fa-solid fa-chevron-down"></i></a>
-                <ul class="sub">
-                  <li>
-                    <a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a>
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-star"></i> Luxury Hotels</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-umbrella-beach"></i> Resorts</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><i class="fa-solid fa-mountain-sun"></i> Lodges</a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a>
-                  </li>
-                </ul>
-              </li>
-
-              <li><a href="./dashboard-portal.html">Dasboard</a></li>
+              <li><a href="../index.html">Home</a></li>
+              <li class="has-sub"><a href="#">Destinations <i class="fa-solid fa-chevron-down"></i></a><ul class="sub"><li><a href="#"><i class="fa-solid fa-location-dot"></i> Addis Ababa</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Bahir Dar</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Lalibela</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Gondar</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Hawassa</a></li><li><a href="#"><i class="fa-solid fa-location-dot"></i> Axum</a></li></ul></li>
+              <li class="has-sub"><a href="hotel-listing.html" class="active">Hotels <i class="fa-solid fa-chevron-down"></i></a><ul class="sub"><li><a href="#"><i class="fa-solid fa-hotel"></i> All Hotels</a></li><li><a href="#"><i class="fa-solid fa-star"></i> Luxury Hotels</a></li><li><a href="#"><i class="fa-solid fa-umbrella-beach"></i> Resorts</a></li><li><a href="#"><i class="fa-solid fa-mountain-sun"></i> Lodges</a></li><li><a href="#"><i class="fa-solid fa-tag"></i> Budget Stays</a></li></ul></li>
+              <li><a href="./dashboard-portal.html">Dashboard</a></li>
               <li><a href="./about-us.html">About</a></li>
-              <li><a href="../Pages/contact.html">Contact</a></li>
+              <li><a href="./contact.html">Contact</a></li>
             </ul>
           </nav>
-
           <div class="nav-actions">
-            <button class="nav-search" aria-label="Search">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-            <a href="../Pages/login.html" class="btn-login">Login</a>
-            <a href="../Pages/signup.html" class="btn-signup"
-              ><i class="fa-regular fa-user"></i> Sign Up</a
-            >
+            <button class="nav-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <a href="./Login-page.html" class="btn-login">Login</a>
+            <a href="./Login-page.html" class="btn-signup"><i class="fa-regular fa-user"></i> Sign Up</a>
           </div>
         </div>
       </div>
@@ -120,6 +43,8 @@
 
   <main class="container section property-main">
     <div class="back-row"><a href="hotel-listing.html" class="back-link">← Back to Results</a></div>
+    <div class="property-layout">
+      <div class="property-left">
     <div class="property-header">
       <div>
         <div class="title-rating-row">
@@ -132,7 +57,7 @@
           <span><i class="fa-solid fa-hotel"></i> Luxury Hotel</span>
         </p>
       </div>
-      <a href="../traveler-dashboard.html" class="favorite-btn"><i class="fa-regular fa-heart"></i> Add to Favorites</a>
+      <a href="traveler-dashboard.html" class="favorite-btn"><i class="fa-regular fa-heart"></i> Add to Favorites</a>
     </div>
 
     <section class="gallery-grid" aria-label="Property Photos">
@@ -148,8 +73,7 @@
       </div>
     </section>
 
-    <div class="property-layout">
-      <div class="property-left">
+        <div class="about-row">
         <section class="card property-section">
           <h2><i class="fa-regular fa-calendar"></i> About This Property</h2>
           <p>Experience world-class hospitality at Sheraton Addis, located in the heart of Addis Ababa. Enjoy luxurious rooms, exceptional service, and stunning city views. The hotel offers modern amenities while showcasing the rich Ethiopian culture.</p>
@@ -167,6 +91,7 @@
           </div>
         </section>
 
+        </div>
         <section class="card property-section">
           <h2><i class="fa-solid fa-bed"></i> Available Room Types</h2>
           <div class="rooms-grid">
@@ -176,7 +101,7 @@
                 <h3>Deluxe Room</h3>
                 <p class="room-spec">1 King Bed • 32 m²</p>
                 <p class="room-price"><strong>ETB 6,500</strong> / night</p>
-                <a href="booking.html" class="btn btn-secondary btn-block">Select Room</a>
+                <a href="booking-page.html" class="btn btn-secondary btn-block">Select Room</a>
               </div>
             </div>
             <div class="room-card">
@@ -185,7 +110,7 @@
                 <h3>Executive Room</h3>
                 <p class="room-spec">1 King Bed • 40 m²</p>
                 <p class="room-price"><strong>ETB 8,500</strong> / night</p>
-                <a href="booking.html" class="btn btn-secondary btn-block">Select Room</a>
+                <a href="booking-page.html" class="btn btn-secondary btn-block">Select Room</a>
               </div>
             </div>
             <div class="room-card">
@@ -194,7 +119,7 @@
                 <h3>Club Room</h3>
                 <p class="room-spec">1 King Bed • 45 m²</p>
                 <p class="room-price"><strong>ETB 11,000</strong> / night</p>
-                <a href="booking.html" class="btn btn-secondary btn-block">Select Room</a>
+                <a href="booking-page.html" class="btn btn-secondary btn-block">Select Room</a>
               </div>
             </div>
           </div>
@@ -204,7 +129,7 @@
       <aside class="property-sidebar">
         <div class="card booking-card">
           <h2><i class="fa-regular fa-calendar"></i> Book Your Stay</h2>
-          <form action="booking.html" method="get">
+          <form action="booking-page.html" method="get">
             <div class="booking-dates">
               <div class="mini-field">
                 <label for="book-checkin">Check In</label>
