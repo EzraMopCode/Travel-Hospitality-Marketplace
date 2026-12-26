@@ -61,7 +61,6 @@
     );
   }
 
-  // Draws a list of hotels inside the grid (replaces whatever was there before)
   function renderCards(list) {
     grid.innerHTML = list.map(buildCard).join("");
   }
