@@ -136,6 +136,41 @@
     return total;
   }
 
+  // ---------- TODO 5: grid / list view and result count ----------
+
+  // The "Showing 9 hotels" line. It is created below (null until then).
+  var countText = null;
+
+  // Creates the result count line under "Discover premium stays across Ethiopia"
+  function addResultCount() {
+    var subtitle = document.querySelector(".subtitle");
+    if (!subtitle) return;
+    countText = document.createElement("p");
+    countText.className = "subtitle";
+    subtitle.parentNode.appendChild(countText);
+  }
+
+  // Writes the number of hotels being shown ("1 hotel" or "9 hotels")
+  function updateResultCount(total) {
+    if (!countText) return;
+    countText.textContent = "Showing " + total + (total === 1 ? " hotel" : " hotels");
+  }
+
+  // Switches between grid view (several columns) and list view (one column).
+  // We change the column setting directly here. An empty value "" gives the
+  // original CSS back, so the normal phone/tablet/computer layout still works.
+  function setView(mode) {
+    var buttons = document.querySelectorAll(".view-btn");
+    grid.style.gridTemplateColumns = mode === "list" ? "1fr" : "";
+
+    // Only the chosen button looks "active" (dark green)
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.remove("active");
+    }
+    var chosen = mode === "list" ? buttons[1] : buttons[0];
+    if (chosen) chosen.classList.add("active");
+  }
+
   // Puts a list of hotels in the order chosen in the "Sort by" drop-down.
   // We sort a COPY (slice) so the original HOTELS list is never changed.
   function sortHotels(list) {
@@ -170,6 +205,7 @@
     });
     result = sortHotels(result);
     renderCards(result);
+    updateResultCount(result.length);
   }
 
   // Adds a "Price" drop-down next to "Sort by". We build it here in JavaScript,
@@ -235,7 +271,21 @@
       sortSelect.addEventListener("change", applyFilters);
     }
 
-    // 6) Draw the cards for the first time
+    // 6) Add the "Showing N hotels" line
+    addResultCount();
+
+    // 7) Make the grid / list buttons work (first button = grid, second = list)
+    var viewButtons = document.querySelectorAll(".view-btn");
+    if (viewButtons.length >= 2) {
+      viewButtons[0].addEventListener("click", function () {
+        setView("grid");
+      });
+      viewButtons[1].addEventListener("click", function () {
+        setView("list");
+      });
+    }
+
+    // 8) Draw the cards for the first time
     applyFilters();
   }
 })();
