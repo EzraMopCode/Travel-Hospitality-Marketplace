@@ -89,6 +89,11 @@
   // The guests drop-down in the search form
   var guestsSelect = document.getElementById("guests-select");
 
+  // ---------- TODO 4: sort ----------
+
+  // The "Sort by" drop-down that is already in the page
+  var sortSelect = document.getElementById("sort-select");
+
   // Reads the search word from the page address, for example:
   // hotel-listing.html?q=Lalibela  or  hotel-listing.html?city=Lalibela
   function readUrlSearch() {
@@ -131,12 +136,39 @@
     return total;
   }
 
-  // Keeps only the hotels that pass every filter, then draws them.
-  // Later TODO steps (sort) will be added inside this function.
+  // Puts a list of hotels in the order chosen in the "Sort by" drop-down.
+  // We sort a COPY (slice) so the original HOTELS list is never changed.
+  function sortHotels(list) {
+    var mode = sortSelect ? sortSelect.value : "";
+    var sorted = list.slice();
+
+    sorted.sort(function (a, b) {
+      if (mode === "Price: Low to High") {
+        return Number(a.price) - Number(b.price);
+      }
+      if (mode === "Price: High to Low") {
+        return Number(b.price) - Number(a.price);
+      }
+      if (mode === "Highest Rated") {
+        // best rating first; if equal, the one with more reviews first
+        if (Number(b.rating) !== Number(a.rating)) {
+          return Number(b.rating) - Number(a.rating);
+        }
+        return Number(b.reviews) - Number(a.reviews);
+      }
+      // "Most Popular": the hotel with the most reviews comes first
+      return Number(b.reviews) - Number(a.reviews);
+    });
+
+    return sorted;
+  }
+
+  // Keeps only the hotels that pass every filter, puts them in order, draws them.
   function applyFilters() {
     var result = hotels.filter(function (hotel) {
       return matchesSearch(hotel) && matchesPrice(hotel) && matchesGuests(hotel);
     });
+    result = sortHotels(result);
     renderCards(result);
   }
 
@@ -198,7 +230,12 @@
     // 4) Add the price drop-down
     addPriceFilter();
 
-    // 5) Draw the cards for the first time
+    // 5) Re-draw in the new order whenever "Sort by" changes
+    if (sortSelect) {
+      sortSelect.addEventListener("change", applyFilters);
+    }
+
+    // 6) Draw the cards for the first time
     applyFilters();
   }
 })();
