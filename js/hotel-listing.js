@@ -34,7 +34,8 @@
       .replace(/"/g, "&quot;");
   }
 
-  
+  // Builds the HTML for ONE hotel card. It copies the same structure as the
+  // cards already in the page, so the CSS styles it the same way.
   function buildCard(hotel) {
     return (
       '<article class="hotel-card">' +
@@ -76,6 +77,18 @@
   // The city drop-down in the search form (may be missing, so we check later)
   var citySelect = document.getElementById("dest-select");
 
+  // ---------- TODO 3: filter by price and guests ----------
+
+  // Cheapest and most expensive price we accept. These start wide open.
+  var minPrice = 0;
+  var maxPrice = Infinity;
+
+  // How many guests need a room. 0 means: do not filter by guests.
+  var guestsNeeded = 0;
+
+  // The guests drop-down in the search form
+  var guestsSelect = document.getElementById("guests-select");
+
   // Reads the search word from the page address, for example:
   // hotel-listing.html?q=Lalibela  or  hotel-listing.html?city=Lalibela
   function readUrlSearch() {
@@ -94,11 +107,64 @@
     );
   }
 
-  // Keeps only the hotels that match, then draws them.
-  // Later TODO steps (price, guests, sort) will be added inside this function.
+  // Yes/no: is the hotel price inside the chosen range?
+  function matchesPrice(hotel) {
+    var price = Number(hotel.price);
+    return price >= minPrice && price <= maxPrice;
+  }
+
+  // Yes/no: can the hotel take enough guests?
+  // (hotel.guests is the number of guests the hotel can take)
+  function matchesGuests(hotel) {
+    if (guestsNeeded === 0) return true;
+    return Number(hotel.guests) >= guestsNeeded;
+  }
+
+  // Turns the drop-down text into a number of people.
+  // "2 Adults" -> 2,  "2 Adults, 1 Child" -> 3,  "4 Guests" -> 4
+  function countGuests(text) {
+    var numbers = String(text).match(/\d+/g) || [];
+    var total = 0;
+    for (var i = 0; i < numbers.length; i++) {
+      total = total + Number(numbers[i]);
+    }
+    return total;
+  }
+
+  // Keeps only the hotels that pass every filter, then draws them.
+  // Later TODO steps (sort) will be added inside this function.
   function applyFilters() {
-    var result = hotels.filter(matchesSearch);
+    var result = hotels.filter(function (hotel) {
+      return matchesSearch(hotel) && matchesPrice(hotel) && matchesGuests(hotel);
+    });
     renderCards(result);
+  }
+
+  // Adds a "Price" drop-down next to "Sort by". We build it here in JavaScript,
+  // so the page HTML does not need to change.
+  function addPriceFilter() {
+    var controls = document.querySelector(".listing-controls");
+    if (!controls) return;
+
+    var box = document.createElement("div");
+    box.className = "sort-box";
+    box.innerHTML =
+      '<label for="price-select">Price:</label>' +
+      '<select id="price-select">' +
+        '<option value="0-999999">Any price</option>' +
+        '<option value="0-5000">Under ETB 5,000</option>' +
+        '<option value="5000-7000">ETB 5,000 - 7,000</option>' +
+        '<option value="7000-999999">Over ETB 7,000</option>' +
+      "</select>";
+    controls.insertBefore(box, controls.firstChild);
+
+    // When the visitor picks a range, save the two numbers and redraw
+    box.querySelector("select").addEventListener("change", function (event) {
+      var parts = event.target.value.split("-");
+      minPrice = Number(parts[0]);
+      maxPrice = Number(parts[1]);
+      applyFilters();
+    });
   }
 
   // Only run when data.js has hotels. Otherwise the page keeps its normal cards.
@@ -123,11 +189,16 @@
         event.preventDefault();
         var chosen = citySelect ? citySelect.value : "";
         searchText = chosen === "All Ethiopia" ? "" : chosen;
+        // Also use the number of guests picked in the form
+        guestsNeeded = guestsSelect ? countGuests(guestsSelect.value) : 0;
         applyFilters();
       });
     }
 
-    // 4) Draw the cards for the first time
+    // 4) Add the price drop-down
+    addPriceFilter();
+
+    // 5) Draw the cards for the first time
     applyFilters();
   }
 })();
