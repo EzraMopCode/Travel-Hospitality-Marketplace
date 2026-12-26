@@ -42,7 +42,7 @@
         '<div class="hotel-thumb">' +
           '<img src="' + safe(hotel.image) + '" alt="' + safe(hotel.name) + '" />' +
           '<span class="rating-badge"><i class="fa-solid fa-star"></i> ' +
-            safe(hotel.rating) + " (" + safe(hotel.reviews) + " reviews)</span>" +
+            Number(hotel.rating).toFixed(1) + " (" + safe(hotel.reviews) + " reviews)</span>" +
         "</div>" +
         '<div class="hotel-info">' +
           '<div class="hotel-top-row">' +
@@ -88,6 +88,9 @@
 
   // The guests drop-down in the search form
   var guestsSelect = document.getElementById("guests-select");
+
+  // The price drop-down we create below (null until then)
+  var priceSelect = null;
 
   // ---------- TODO 4: sort ----------
 
@@ -198,13 +201,48 @@
     return sorted;
   }
 
+  // ---------- TODO 6: message when nothing matches ----------
+
+  // Clears the search, price and guests filters and shows every hotel again
+  function resetFilters() {
+    searchText = "";
+    minPrice = 0;
+    maxPrice = Infinity;
+    guestsNeeded = 0;
+    if (citySelect) citySelect.value = "All Ethiopia";
+    if (priceSelect) priceSelect.value = "0-999999";
+    applyFilters();
+  }
+
+  // Shows a friendly message (instead of an empty page) when no hotel matches.
+  // "grid-column: 1 / -1" makes the message stretch across all the columns.
+  function showNoResults() {
+    grid.innerHTML =
+      '<div class="no-results" style="grid-column:1/-1;text-align:center;padding:40px 16px;">' +
+        "<h3>No hotels found</h3>" +
+        "<p>Try a different city, price range or number of guests.</p>" +
+        '<button type="button" id="reset-filters" class="btn btn-primary btn-sm" style="margin-top:14px;">' +
+          "Show all hotels</button>" +
+      "</div>";
+
+    var resetButton = document.getElementById("reset-filters");
+    if (resetButton) {
+      resetButton.addEventListener("click", resetFilters);
+    }
+  }
+
   // Keeps only the hotels that pass every filter, puts them in order, draws them.
   function applyFilters() {
     var result = hotels.filter(function (hotel) {
       return matchesSearch(hotel) && matchesPrice(hotel) && matchesGuests(hotel);
     });
     result = sortHotels(result);
-    renderCards(result);
+
+    if (result.length === 0) {
+      showNoResults();
+    } else {
+      renderCards(result);
+    }
     updateResultCount(result.length);
   }
 
@@ -225,6 +263,7 @@
         '<option value="7000-999999">Over ETB 7,000</option>' +
       "</select>";
     controls.insertBefore(box, controls.firstChild);
+    priceSelect = box.querySelector("select");
 
     // When the visitor picks a range, save the two numbers and redraw
     box.querySelector("select").addEventListener("change", function (event) {
