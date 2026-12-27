@@ -41,6 +41,8 @@
     if (!/^\S+@\S+\.\S+$/.test(email)) return show("Please enter a valid email.", "red");
     if (!subject) return show("Please enter a subject.", "red");
     if (message.length < 10) return show("Message must be at least 10 characters.", "red");
-    show("", "");
+        show("Thank you! Your message was sent.", "green");
+    if (window.showToast) window.showToast("Message sent");
+    form.reset();
   });
 })();
