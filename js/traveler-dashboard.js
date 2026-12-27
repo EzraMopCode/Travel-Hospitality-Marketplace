@@ -39,4 +39,13 @@
     }).join("");
   }
   showFavorites();
+    list.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-remove]");
+    if (!btn) return;
+    var ids = read("travelFavorites").filter(function (id) {
+      return String(id) !== btn.dataset.remove;
+    });
+    localStorage.setItem("travelFavorites", JSON.stringify(ids));
+    showFavorites();
+  });
 })();
