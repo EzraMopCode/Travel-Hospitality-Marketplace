@@ -59,4 +59,12 @@
     }).join("");
   }
   showBookings();
+    bookingList.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-cancel]");
+    if (!btn) return;
+    var bookings = read("travelBookings");
+    bookings.splice(Number(btn.dataset.cancel), 1);
+    localStorage.setItem("travelBookings", JSON.stringify(bookings));
+    showBookings();
+  });
 })();
