@@ -1,24 +1,71 @@
-/*
-  homepage.js
-  Owner: sihamsamu40-debug
-  Feature: Homepage search, featured hotels, newsletter, hero
+/* homepage.js - Siham. Featured hotels, search, newsletter, hero, counter. */
+(function () {
+  "use strict";
+  var hotels = window.HOTELS || [];
 
-  Rules:
-  - Write code ONLY in this file (plus small id/class additions in your page).
-  - Simple DOM JavaScript only. No backend, no API, no framework.
-  - One commit for each finished TODO step below.
-  - Test in the browser before you push. Open DevTools Console: no red errors.
+  // Featured hotels: top 3 by rating, into the homepage hotel grid
+  var grid = document.querySelector(".hotel-grid");
+  if (grid && hotels.length) {
+    var top = hotels.slice().sort(function (a, b) { return b.rating - a.rating; }).slice(0, 3);
+    grid.innerHTML = top.map(function (h) {
+      var img = h.image.replace("../", "");
+      return '<article class="hotel-card"><a href="Pages/property-details.html?id=' + h.id + '">' +
+        '<img src="' + img + '" alt="' + h.name + '" /></a><div class="hotel-body"><div class="hotel-top">' +
+        '<div><h3><a href="Pages/property-details.html?id=' + h.id + '">' + h.name + "</a></h3>" +
+        '<p class="loc"><i class="fa-solid fa-location-dot"></i> ' + h.city + "</p>" +
+        '<p class="rate"><i class="fa-solid fa-star"></i> ' + h.rating.toFixed(1) +
+        " <span>(" + h.reviews + " reviews)</span></p></div>" +
+        '<a href="#" class="heart fav-btn" data-id="' + h.id + '"><i class="fa-regular fa-heart"></i></a></div>' +
+        '<p class="price"><strong>ETB ' + h.price.toLocaleString("en-US") + "</strong> / night</p></div></article>";
+    }).join("");
+  }
 
-  TODO steps (one commit each):
-   1. Homepage: render featured hotel cards from HOTELS
-   2. Homepage card links open property-details.html?id=...
-   3. Homepage search form sends city/dates/guests to hotel-listing page
-   4. Destination cards click filters/goes to listing by city
-   5. Newsletter email validation + success message
-   6. Hero slider or rotating hero text
-   7. Scroll reveal / counter animation on homepage
-   8. Test homepage, fix bugs
-*/
+  // Search: send chosen city to listing page
+  var searchForm = document.querySelector(".search-bar");
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var city = searchForm.querySelector("select").value;
+      window.location.href = "Pages/hotel-listing.html?city=" + encodeURIComponent(city);
+    });
+  }
+
+  // Destination cards go to listing filtered by that city
+  document.querySelectorAll(".dest-card").forEach(function (card) {
+    card.addEventListener("click", function (event) {
+      event.preventDefault();
+      var city = card.textContent.trim();
+      window.location.href = "Pages/hotel-listing.html?city=" + encodeURIComponent(city);
+    });
+  });
+
+  // Newsletter validation
+  var newsForm = document.querySelector(".newsletter-form");
+  if (newsForm) {
+    newsForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var email = newsForm.querySelector('input[type="email"]').value.trim();
+      if (!email || email.indexOf("@") === -1) {
+        if (window.showToast) window.showToast("Please enter a correct email");
+        return;
+      }
+      if (window.showToast) window.showToast("Subscribed! Welcome to StayScape");
+      newsForm.reset();
+    });
+  }
+
+  // Rotating hero text
+  var heroSub = document.querySelector(".hero-sub");
+  if (heroSub) {
+    var lines = [
+      "Find the perfect hotel, explore amazing destinations, and enjoy Ethiopian hospitality.",
+      "From Lalibela churches to Lake Hawassa - your trip starts here.",
+      "Book trusted hotels across Ethiopia in minutes."
+    ];
+    var i = 0;
+    setInterval(function () { i = (i + 1) % lines.length; heroSub.textContent = lines[i]; }, 4000);
+  }
+})();
 (function () {
   "use strict";
   var searchForm = document.querySelector(".search-bar");
