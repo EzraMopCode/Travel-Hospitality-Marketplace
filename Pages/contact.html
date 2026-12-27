@@ -254,13 +254,14 @@
           Fill out the form below and we'll get back to you as soon as possible.
         </p>
 
-        <form class="contact-form">
+        <form class="contact-form" id="contact-form">
           <div class="form-row">
             <div class="input-group">
               <i class="fa-regular fa-user"></i>
               <input
                 type="text"
                 name="name"
+                id="contact-name"
                 placeholder="Full Name *"
                 required
               />
@@ -271,6 +272,7 @@
               <input
                 type="email"
                 name="email"
+                id="contact-email"
                 placeholder="Email Address *"
                 required
               />
@@ -299,6 +301,7 @@
 
             <textarea
               name="message"
+              id="contact-message"
               placeholder="Your Message *"
               required
             ></textarea>
@@ -430,5 +433,7 @@
         </div>
       </div>
     </footer>
+    <script src="../js/common.js"></script>
+<script src="../js/contact.js"></script>
   </body>
 </html>
