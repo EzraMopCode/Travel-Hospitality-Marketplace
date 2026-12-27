@@ -20,4 +20,23 @@
   "use strict";
   // Add id="favorite-list" and id="booking-list" containers
   // in Pages/traveler-dashboard.html if they are missing.
+    var list = document.getElementById("favorite-list");
+
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key)) || []; }
+    catch (e) { return []; }
+  }
+
+  function showFavorites() {
+    var ids = read("travelFavorites").map(String);
+    var favorites = (window.HOTELS || []).filter(function (h) {
+      return ids.indexOf(String(h.id)) !== -1;
+    });
+    list.innerHTML = favorites.map(function (h) {
+      return '<div class="s-card"><div class="s-img"><img src="' + h.image + '" alt="' + h.name + '">' +
+        '<button type="button" data-remove="' + h.id + '" aria-label="Remove favorite"><i class="fa-solid fa-heart"></i></button></div>' +
+        '<h4>' + h.name + '</h4><p class="s-price">ETB ' + h.price + ' / night</p></div>';
+    }).join("");
+  }
+  showFavorites();
 })();
