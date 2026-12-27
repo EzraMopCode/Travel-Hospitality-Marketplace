@@ -18,4 +18,15 @@
   "use strict";
   var KEY = "travelFavorites";
   // Heart buttons: give each one class="fav-btn" and data-id="HOTEL_ID".
+    function paint(btn, on) {
+    btn.querySelector("i").className = on ? "fa-solid fa-heart" : "fa-regular fa-heart";
+    btn.style.color = on ? "#dc2626" : "";
+  }
+
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest(".fav-btn");
+    if (!btn) return;
+    event.preventDefault();
+    paint(btn, !btn.querySelector("i").classList.contains("fa-solid"));
+  });
 })();
