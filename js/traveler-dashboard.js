@@ -48,4 +48,15 @@
     localStorage.setItem("travelFavorites", JSON.stringify(ids));
     showFavorites();
   });
+    var bookingList = document.getElementById("booking-list");
+
+  function showBookings() {
+    bookingList.style.display = "block";
+    bookingList.innerHTML = read("travelBookings").map(function (b, i) {
+      return '<div><h4>' + b.hotelName + '</h4><p>' + b.checkin + ' to ' + b.checkout + '</p>' +
+        '<p>ETB ' + b.total + ' | Ref ' + b.ref + '</p>' +
+        '<button type="button" class="btn out" data-cancel="' + i + '">Cancel booking</button></div>';
+    }).join("");
+  }
+  showBookings();
 })();
