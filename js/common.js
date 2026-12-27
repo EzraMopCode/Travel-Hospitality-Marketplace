@@ -43,3 +43,31 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();
+
+/* Dashboard guard: a dashboard page opens only for its role.
+   Login saves travelUser {role}. Wrong role -> back to Login page. */
+(function () {
+  "use strict";
+  var pageRoles = {
+    "traveler-dashboard.html": "traveler",
+    "host-dashboard.html": "host",
+    "admin-page.html": "admin",
+    "hotel-manager.html": "manager"
+  };
+  function allowedRole(page, user) {
+    var needed = pageRoles[page];
+    if (!needed) return true; // normal page, everyone can open
+    return !!user && user.role === needed;
+  }
+  window.allowedRole = allowedRole; // for testing
+
+  var page = window.location.pathname.split("/").pop();
+  if (pageRoles[page]) {
+    var user = null;
+    try { user = JSON.parse(localStorage.getItem("travelUser") || "null"); } catch (e) { user = null; }
+    if (!allowedRole(page, user)) {
+      alert("Please login first with the correct account.");
+      window.location.href = "Login-page.html";
+    }
+  }
+})();
