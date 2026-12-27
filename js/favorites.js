@@ -49,4 +49,16 @@
     localStorage.setItem(KEY, JSON.stringify(favorites));
     paint(btn, index === -1);
   });
+    function loadHearts() {
+    var favorites = getFavorites();
+    document.querySelectorAll(".fav-btn").forEach(function (btn) {
+      paint(btn, favorites.indexOf(getId(btn)) !== -1);
+    });
+  }
+  loadHearts();
+
+  // Search and sort redraw the cards, so paint the hearts again
+  var grid = document.getElementById("hotel-grid");
+  if (grid) new MutationObserver(loadHearts).observe(grid, { childList: true });
+  
 })();
