@@ -17,4 +17,16 @@
   "use strict";
   // Simple DOM only: animated counters or FAQ accordion.
   // Add the ids you need in Pages/about-us.html.
+  document.querySelectorAll(".value-card").forEach(function (card) {
+    var title = card.querySelector("h2");
+    var text = card.querySelector("p");
+    text.hidden = true;
+    title.style.cursor = "pointer";
+    title.textContent += " +";
+
+    title.addEventListener("click", function () {
+      text.hidden = !text.hidden;
+      title.textContent = title.textContent.slice(0, -1) + (text.hidden ? "+" : "-");
+    });
+  });
 })();
