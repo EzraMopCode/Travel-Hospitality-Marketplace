@@ -37,6 +37,7 @@
         '<button type="button" data-remove="' + h.id + '" aria-label="Remove favorite"><i class="fa-solid fa-heart"></i></button></div>' +
         '<h4>' + h.name + '</h4><p class="s-price">ETB ' + h.price + ' / night</p></div>';
     }).join("");
+        if (favorites.length === 0) list.innerHTML = "<p>No favorites yet.</p>";
   }
   showFavorites();
     list.addEventListener("click", function (event) {
@@ -57,6 +58,7 @@
         '<p>ETB ' + b.total + ' | Ref ' + b.ref + '</p>' +
         '<button type="button" class="btn out" data-cancel="' + i + '">Cancel booking</button></div>';
     }).join("");
+        if (read("travelBookings").length === 0) bookingList.innerHTML = "<p>No bookings yet.</p>";
   }
   showBookings();
     bookingList.addEventListener("click", function (event) {
