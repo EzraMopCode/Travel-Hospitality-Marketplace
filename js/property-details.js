@@ -49,3 +49,10 @@
           : "";
 
     var ratingText = item.rating !== undefined ? item.rating + " / 5" : "";
+
+    setText("[data-hotel-title], #hotel-title, .property-title", item.name || item.title);
+    setText("[data-hotel-city], #hotel-city, .property-city", item.city || item.location || item.region);
+    setText("[data-hotel-price], #hotel-price, .property-price", priceText);
+    setText("[data-hotel-rating], #hotel-rating, .property-rating", ratingText);
+    setText("[data-hotel-description], #hotel-description, .property-description", item.description);
+  }
