@@ -26,9 +26,6 @@ Supporting the development of the homepage.
 
 
 
-Project Collaboration
 
-
-I used GitHub to manage my contributions and collaborate with my group members.
 
 
