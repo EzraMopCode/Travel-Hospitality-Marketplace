@@ -73,3 +73,25 @@
     if (item && (item.name || item.title)) {
       mainImg.alt = item.name || item.title;
     }
+
+    thumbs.forEach(function (thumb, index) {
+      thumb.addEventListener("click", function () {
+        var nextSrc =
+          thumb.getAttribute("data-src") ||
+          thumb.getAttribute("src") ||
+          (item && Array.isArray(item.images) ? item.images[index] : "");
+
+        if (!nextSrc) return;
+
+        mainImg.src = nextSrc;
+        mainImg.alt = thumb.getAttribute("alt") || (item && (item.name || item.title)) || "Property image";
+
+        thumbs.forEach(function (t) {
+          t.classList.remove("active", "is-active");
+          t.setAttribute("aria-pressed", "false");
+        });
+        thumb.classList.add("active");
+        thumb.setAttribute("aria-pressed", "true");
+      });
+    });
+  }
