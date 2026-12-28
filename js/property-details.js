@@ -186,3 +186,16 @@
         btn.textContent = originalText;
       }, 2000);
     }
+
+    btn.addEventListener("click", function () {
+      var url = window.location.href;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(url).then(onCopied).catch(function () {
+          fallbackCopy(url, onCopied);
+        });
+      } else {
+        fallbackCopy(url, onCopied);
+      }
+    });
+  }
