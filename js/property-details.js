@@ -152,3 +152,15 @@
         if (nameInput) nameInput.focus();
         return;
       }
+
+      if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
+        setError("Please select a rating between 1 and 5.");
+        if (ratingInput) ratingInput.focus();
+        return;
+      }
+
+      if (comment.length < 5) {
+        setError("Please write a short review (at least 5 characters).");
+        if (commentInput) commentInput.focus();
+        return;
+      }
