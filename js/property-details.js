@@ -121,3 +121,17 @@
 
     return card;
   }
+
+  function initReviewForm() {
+    var form = document.querySelector("[data-review-form], #review-form, .review-form");
+    var list = document.querySelector("[data-reviews-list], #reviews-list, .reviews-list");
+    var errorEl = document.querySelector("[data-review-error], #review-error, .review-error");
+
+    if (!form || !list) return;
+
+    function setError(msg) {
+      if (errorEl) {
+        errorEl.textContent = msg || "";
+        errorEl.hidden = !msg;
+      }
+    }
