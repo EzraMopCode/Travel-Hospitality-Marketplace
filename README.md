@@ -38,3 +38,41 @@ Currently under development.
 ---
 
 **StayScape – Explore Ethiopia. Stay Better.**
+
+
+## JavaScript Features
+
+- Hotel listing search, filters, sort and view toggle
+- Homepage featured hotels, search, destinations and newsletter
+- Favorites with saved hearts, traveler dashboard bookings and cancel
+- Contact form validation, about page accordion
+- Demo login by role: traveler, host, admin and hotel manager dashboards
+- Dashboard guard: a dashboard opens only after correct login
+
+## Demo Accounts
+
+Password for all demo accounts: `1234`
+
+| Email | Opens |
+|---|---|
+| traveler@stayscape.et | Traveler dashboard |
+| host@stayscape.et | Host dashboard |
+| admin@stayscape.et | Admin page |
+| manager@stayscape.et | Hotel manager page |
+
+Demo authentication is front-end only. Real authentication needs a backend.
+
+## Member Contributions
+
+| Member | Part |
+|---|---|
+| EzraMopCode (leader) | Project structure, common.js, dashboard guard, integration, review and merge |
+| swftblanket | Hotel listing JavaScript |
+| sihamsamu40-debug | Hotels data and homepage JavaScript |
+| natnaelnuri28 | Favorites, traveler dashboard, contact and about JavaScript |
+| nahom03 | Login authentication and booking JavaScript |
+| AG1640 | Property details JavaScript |
+
+## How to Run
+
+Open `index.html` in a browser. No build tools needed.
