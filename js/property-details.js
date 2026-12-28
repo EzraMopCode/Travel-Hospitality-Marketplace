@@ -230,3 +230,5 @@
     init();
   }
 })();
+
+// AG1640 property details complete
