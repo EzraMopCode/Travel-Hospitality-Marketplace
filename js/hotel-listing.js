@@ -199,6 +199,14 @@
       chosen.classList.add("active");
       chosen.setAttribute("aria-pressed", "true");
     }
+
+    // Remember the choice for next time. try/catch: some browsers block
+    // storage, and the page must still work then.
+    try {
+      localStorage.setItem("hotelView", mode);
+    } catch (error) {
+      // do nothing
+    }
   }
 
   // Puts a list of hotels in the order chosen in the "Sort by" drop-down.
@@ -351,8 +359,14 @@
       });
     }
 
-    // 8) Mark the grid button as pressed from the start
-    setView("grid");
+    // 8) Start in the view the visitor used last time (grid if none)
+    var savedView = "grid";
+    try {
+      if (localStorage.getItem("hotelView") === "list") savedView = "list";
+    } catch (error) {
+      // do nothing
+    }
+    setView(savedView);
 
     // 9) Draw the cards for the first time
     applyFilters();
