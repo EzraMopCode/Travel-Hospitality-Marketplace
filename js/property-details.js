@@ -110,3 +110,14 @@
     var ratingEl = document.createElement("span");
     ratingEl.className = "review-rating";
     ratingEl.textContent = "Rating: " + review.rating + "/5";
+
+    var commentEl = document.createElement("p");
+    commentEl.textContent = review.comment;
+
+    header.appendChild(authorEl);
+    header.appendChild(ratingEl);
+    card.appendChild(header);
+    card.appendChild(commentEl);
+
+    return card;
+  }
