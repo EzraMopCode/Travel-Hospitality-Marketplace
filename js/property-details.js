@@ -56,3 +56,20 @@
     setText("[data-hotel-rating], #hotel-rating, .property-rating", ratingText);
     setText("[data-hotel-description], #hotel-description, .property-description", item.description);
   }
+
+  // TODO 2: Image gallery - clicking a thumbnail updates the main image
+  function initGallery(item) {
+    var mainImg = document.querySelector("[data-main-image], #main-image, .main-gallery-image");
+    var thumbs = Array.prototype.slice.call(
+      document.querySelectorAll("[data-thumb], .gallery-thumb, .thumbnail")
+    );
+
+    if (!mainImg) return;
+
+    if (item && Array.isArray(item.images) && item.images.length > 0 && !mainImg.getAttribute("src")) {
+      mainImg.src = item.images[0];
+    }
+
+    if (item && (item.name || item.title)) {
+      mainImg.alt = item.name || item.title;
+    }
