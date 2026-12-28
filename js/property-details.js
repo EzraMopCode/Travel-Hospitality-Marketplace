@@ -164,3 +164,10 @@
         if (commentInput) commentInput.focus();
         return;
       }
+
+      setError("");
+      list.prepend(createReviewCard({ author: author, rating: rating, comment: comment }));
+      form.reset();
+      showToastSafe("Review added.");
+    });
+  }
