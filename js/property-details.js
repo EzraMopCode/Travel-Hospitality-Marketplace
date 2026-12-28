@@ -24,4 +24,18 @@
       window.showToast(message);
     }
   }
-  
+
+  // TODO 1: Load hotel by ?id= and populate core fields
+  function renderHotelDetails(item) {
+    var notFoundEl = document.querySelector("[data-not-found], #property-not-found, .not-found");
+    var contentEl = document.querySelector("[data-property-content], #property-details, .property-details");
+
+    if (!item) {
+      if (notFoundEl) notFoundEl.hidden = false;
+      if (contentEl && notFoundEl) contentEl.hidden = true;
+      setText("[data-hotel-title], #hotel-title, .property-title", "Property not found");
+      return;
+    }
+
+    if (notFoundEl) notFoundEl.hidden = true;
+    if (contentEl) contentEl.hidden = false;
