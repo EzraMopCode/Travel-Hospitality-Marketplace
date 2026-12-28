@@ -333,4 +333,33 @@
     // 8) Draw the cards for the first time
     applyFilters();
   }
+
+  // ---------- Extra: check-out must be after check-in ----------
+  var checkinInput = document.getElementById("checkin-date");
+  var checkoutInput = document.getElementById("checkout-date");
+
+  function fixDates() {
+    if (!checkinInput || !checkoutInput) return;
+    if (checkinInput.value === "" || checkoutInput.value === "") return;
+
+    // The calendar will not let the visitor pick a day before check-in
+    checkoutInput.min = checkinInput.value;
+
+    // Dates look like "2026-12-12", so comparing them as text works.
+    if (checkoutInput.value <= checkinInput.value) {
+      // Move check-out to the day after check-in
+      var next = new Date(checkinInput.value);
+      next.setUTCDate(next.getUTCDate() + 1);
+      checkoutInput.value = next.toISOString().slice(0, 10);
+      if (window.showToast) {
+        window.showToast("Check-out must be after check-in. Date updated.");
+      }
+    }
+  }
+
+  if (checkinInput && checkoutInput) {
+    checkinInput.addEventListener("change", fixDates);
+    checkoutInput.addEventListener("change", fixDates);
+    fixDates();
+  }
 })();
