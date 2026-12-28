@@ -135,3 +135,20 @@
         errorEl.hidden = !msg;
       }
     }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var nameInput = form.querySelector('[name="author"], [name="name"], #review-name');
+      var ratingInput = form.querySelector('[name="rating"], #review-rating');
+      var commentInput = form.querySelector('[name="comment"], [name="review"], #review-comment');
+
+      var author = nameInput ? nameInput.value.trim() : "";
+      var rating = ratingInput ? Number(ratingInput.value) : NaN;
+      var comment = commentInput ? commentInput.value.trim() : "";
+
+      if (author.length < 2) {
+        setError("Please enter your name (at least 2 characters).");
+        if (nameInput) nameInput.focus();
+        return;
+      }
