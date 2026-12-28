@@ -12,3 +12,9 @@
   var hotel = hotels.find(function (h) {
     return String(h.id) === String(id);
   });
+
+  function setText(selectors, value) {
+    if (value === undefined || value === null || value === "") return;
+    var el = document.querySelector(selectors);
+    if (el) el.textContent = String(value);
+  }
