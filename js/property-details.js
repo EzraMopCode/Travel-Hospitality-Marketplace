@@ -18,3 +18,10 @@
     var el = document.querySelector(selectors);
     if (el) el.textContent = String(value);
   }
+
+  function showToastSafe(message) {
+    if (typeof window.showToast === "function") {
+      window.showToast(message);
+    }
+  }
+  
