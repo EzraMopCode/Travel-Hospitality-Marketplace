@@ -165,6 +165,8 @@
     if (!subtitle) return;
     countText = document.createElement("p");
     countText.className = "subtitle";
+    // Tells screen readers to announce the new number when it changes
+    countText.setAttribute("aria-live", "polite");
     subtitle.parentNode.appendChild(countText);
   }
 
@@ -190,9 +192,13 @@
     // Only the chosen button looks "active" (dark green)
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].classList.remove("active");
+      buttons[i].setAttribute("aria-pressed", "false");
     }
     var chosen = mode === "list" ? buttons[1] : buttons[0];
-    if (chosen) chosen.classList.add("active");
+    if (chosen) {
+      chosen.classList.add("active");
+      chosen.setAttribute("aria-pressed", "true");
+    }
   }
 
   // Puts a list of hotels in the order chosen in the "Sort by" drop-down.
@@ -345,7 +351,10 @@
       });
     }
 
-    // 8) Draw the cards for the first time
+    // 8) Mark the grid button as pressed from the start
+    setView("grid");
+
+    // 9) Draw the cards for the first time
     applyFilters();
   }
 
