@@ -171,3 +171,18 @@
       showToastSafe("Review added.");
     });
   }
+
+  // TODO 4: Share / copy-link button with clipboard fallback
+  function initShareButton() {
+    var btn = document.querySelector("[data-share-link], #share-link-btn, .share-link-btn");
+    if (!btn) return;
+
+    var originalText = btn.textContent;
+
+    function onCopied() {
+      btn.textContent = "Link copied!";
+      showToastSafe("Property link copied to clipboard.");
+      window.setTimeout(function () {
+        btn.textContent = originalText;
+      }, 2000);
+    }
