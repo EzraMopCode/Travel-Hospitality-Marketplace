@@ -153,10 +153,16 @@
     subtitle.parentNode.appendChild(countText);
   }
 
-  // Writes the number of hotels being shown ("1 hotel" or "9 hotels")
+  // Writes how many hotels are being shown.
+  // All of them:  "Showing 9 hotels".   Only some:  "Showing 3 of 9 hotels".
   function updateResultCount(total) {
     if (!countText) return;
-    countText.textContent = "Showing " + total + (total === 1 ? " hotel" : " hotels");
+    var word = hotels.length === 1 ? "hotel" : "hotels";
+    if (total === hotels.length) {
+      countText.textContent = "Showing " + total + " " + word;
+    } else {
+      countText.textContent = "Showing " + total + " of " + hotels.length + " " + word;
+    }
   }
 
   // Switches between grid view (several columns) and list view (one column).
