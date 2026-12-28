@@ -95,3 +95,18 @@
       });
     });
   }
+
+  // TODO 3: Add-review form with validation and DOM rendering
+  function createReviewCard(review) {
+    var card = document.createElement("article");
+    card.className = "review-item";
+
+    var header = document.createElement("div");
+    header.className = "review-header";
+
+    var authorEl = document.createElement("strong");
+    authorEl.textContent = review.author;
+
+    var ratingEl = document.createElement("span");
+    ratingEl.className = "review-rating";
+    ratingEl.textContent = "Rating: " + review.rating + "/5";
