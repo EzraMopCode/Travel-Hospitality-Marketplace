@@ -334,6 +334,10 @@
         // Also use the number of guests picked in the form
         guestsNeeded = guestsSelect ? countGuests(guestsSelect.value) : 0;
         applyFilters();
+        // On a phone the results are below the screen, so scroll down to them
+        if (grid.scrollIntoView) {
+          grid.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     }
 
