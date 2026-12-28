@@ -39,3 +39,13 @@
 
     if (notFoundEl) notFoundEl.hidden = true;
     if (contentEl) contentEl.hidden = false;
+
+    var priceText = item.priceText
+      ? item.priceText
+      : item.pricePerNight !== undefined
+        ? "$" + item.pricePerNight + " / night"
+        : item.price !== undefined
+          ? "$" + item.price + " / night"
+          : "";
+
+    var ratingText = item.rating !== undefined ? item.rating + " / 5" : "";
