@@ -64,9 +64,24 @@
     );
   }
 
+  // If a hotel photo cannot be loaded, show the StayScape logo instead
+  // of a broken-image icon.
+  var FALLBACK_IMAGE = "../images/StayScape Ethiopia Travel Logo.png";
+
+  function useFallbackImage(event) {
+    var img = event.target;
+    img.removeEventListener("error", useFallbackImage); // avoid an endless loop
+    img.src = FALLBACK_IMAGE;
+  }
+
   // Draws a list of hotels inside the grid (replaces whatever was there before)
   function renderCards(list) {
     grid.innerHTML = list.map(buildCard).join("");
+
+    var images = grid.querySelectorAll("img");
+    for (var i = 0; i < images.length; i++) {
+      images[i].addEventListener("error", useFallbackImage);
+    }
   }
 
   // ---------- TODO 2: search by city or name ----------
