@@ -5,3 +5,10 @@
 */
 (function () {
   "use strict";
+
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get("id");
+  var hotels = Array.isArray(window.HOTELS) ? window.HOTELS : [];
+  var hotel = hotels.find(function (h) {
+    return String(h.id) === String(id);
+  });
