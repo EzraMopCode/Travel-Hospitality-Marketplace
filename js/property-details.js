@@ -216,3 +216,10 @@
       document.body.removeChild(textarea);
     }
   }
+
+  function init() {
+    renderHotelDetails(hotel);
+    initGallery(hotel);
+    initReviewForm();
+    initShareButton();
+  }
