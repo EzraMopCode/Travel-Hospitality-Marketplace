@@ -64,9 +64,24 @@
     );
   }
 
+  // If a hotel photo cannot be loaded, show the StayScape logo instead
+  // of a broken-image icon.
+  var FALLBACK_IMAGE = "../images/StayScape Ethiopia Travel Logo.png";
+
+  function useFallbackImage(event) {
+    var img = event.target;
+    img.removeEventListener("error", useFallbackImage); // avoid an endless loop
+    img.src = FALLBACK_IMAGE;
+  }
+
   // Draws a list of hotels inside the grid (replaces whatever was there before)
   function renderCards(list) {
     grid.innerHTML = list.map(buildCard).join("");
+
+    var images = grid.querySelectorAll("img");
+    for (var i = 0; i < images.length; i++) {
+      images[i].addEventListener("error", useFallbackImage);
+    }
   }
 
   // ---------- TODO 2: search by city or name ----------
@@ -150,13 +165,21 @@
     if (!subtitle) return;
     countText = document.createElement("p");
     countText.className = "subtitle";
+    // Tells screen readers to announce the new number when it changes
+    countText.setAttribute("aria-live", "polite");
     subtitle.parentNode.appendChild(countText);
   }
 
-  // Writes the number of hotels being shown ("1 hotel" or "9 hotels")
+  // Writes how many hotels are being shown.
+  // All of them:  "Showing 9 hotels".   Only some:  "Showing 3 of 9 hotels".
   function updateResultCount(total) {
     if (!countText) return;
-    countText.textContent = "Showing " + total + (total === 1 ? " hotel" : " hotels");
+    var word = hotels.length === 1 ? "hotel" : "hotels";
+    if (total === hotels.length) {
+      countText.textContent = "Showing " + total + " " + word;
+    } else {
+      countText.textContent = "Showing " + total + " of " + hotels.length + " " + word;
+    }
   }
 
   // Switches between grid view (several columns) and list view (one column).
@@ -169,9 +192,21 @@
     // Only the chosen button looks "active" (dark green)
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].classList.remove("active");
+      buttons[i].setAttribute("aria-pressed", "false");
     }
     var chosen = mode === "list" ? buttons[1] : buttons[0];
-    if (chosen) chosen.classList.add("active");
+    if (chosen) {
+      chosen.classList.add("active");
+      chosen.setAttribute("aria-pressed", "true");
+    }
+
+    // Remember the choice for next time. try/catch: some browsers block
+    // storage, and the page must still work then.
+    try {
+      localStorage.setItem("hotelView", mode);
+    } catch (error) {
+      // do nothing
+    }
   }
 
   // Puts a list of hotels in the order chosen in the "Sort by" drop-down.
@@ -299,6 +334,10 @@
         // Also use the number of guests picked in the form
         guestsNeeded = guestsSelect ? countGuests(guestsSelect.value) : 0;
         applyFilters();
+        // On a phone the results are below the screen, so scroll down to them
+        if (grid.scrollIntoView) {
+          grid.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     }
 
@@ -324,7 +363,45 @@
       });
     }
 
-    // 8) Draw the cards for the first time
+    // 8) Start in the view the visitor used last time (grid if none)
+    var savedView = "grid";
+    try {
+      if (localStorage.getItem("hotelView") === "list") savedView = "list";
+    } catch (error) {
+      // do nothing
+    }
+    setView(savedView);
+
+    // 9) Draw the cards for the first time
     applyFilters();
+  }
+
+  // ---------- Extra: check-out must be after check-in ----------
+  var checkinInput = document.getElementById("checkin-date");
+  var checkoutInput = document.getElementById("checkout-date");
+
+  function fixDates() {
+    if (!checkinInput || !checkoutInput) return;
+    if (checkinInput.value === "" || checkoutInput.value === "") return;
+
+    // The calendar will not let the visitor pick a day before check-in
+    checkoutInput.min = checkinInput.value;
+
+    // Dates look like "2026-12-12", so comparing them as text works.
+    if (checkoutInput.value <= checkinInput.value) {
+      // Move check-out to the day after check-in
+      var next = new Date(checkinInput.value);
+      next.setUTCDate(next.getUTCDate() + 1);
+      checkoutInput.value = next.toISOString().slice(0, 10);
+      if (window.showToast) {
+        window.showToast("Check-out must be after check-in. Date updated.");
+      }
+    }
+  }
+
+  if (checkinInput && checkoutInput) {
+    checkinInput.addEventListener("change", fixDates);
+    checkoutInput.addEventListener("change", fixDates);
+    fixDates();
   }
 })();
