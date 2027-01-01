@@ -146,6 +146,25 @@ var hotel = hotels.find(function (item) {
     hotel = hotels[0];
 
   }
+ form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+
+    // Get booking form inputs
+
+    var checkinInput =
+      document.getElementById("checkin");
+
+    var checkoutInput =
+      document.getElementById("checkout");
+
+    var guestsInput =
+      document.getElementById("guests");
+
+    var message =
+      document.getElementById("booking-message");
+
 
 
 
