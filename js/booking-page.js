@@ -186,6 +186,24 @@ var hotel = hotels.find(function (item) {
       return;
 
     }
+var result = calculateBooking(
+
+      hotel.price,
+
+      checkinInput.value,
+
+      checkoutInput.value,
+
+      guestsInput.value
+
+    );
+     if (result.error) {
+
+      message.textContent = result.error;
+
+      return;
+
+    }
 
 
 
