@@ -64,4 +64,33 @@
         error: "The selected hotel's price is invalid."
       };
 
-    
+    return {
+
+      nights: nights,
+
+      total: nights * price,
+
+      guests: Number(guests) || 1
+
+    };
+      function saveBooking(booking) {
+
+    var all;
+
+    try {
+
+      all = JSON.parse(
+        localStorage.getItem("travelBookings") || "[]"
+      );
+
+      if (!Array.isArray(all)) {
+        all = [];
+      }
+
+    } catch (error) {
+
+      all = [];
+
+    }
+
+
