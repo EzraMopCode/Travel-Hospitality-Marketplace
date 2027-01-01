@@ -205,5 +205,23 @@ var result = calculateBooking(
 
     }
 
+    var saved = saveBooking({
+
+      hotelId: hotel.id,
+
+      hotelName: hotel.name,
+
+      checkin: checkinInput.value,
+
+      checkout: checkoutInput.value,
+
+      guests: result.guests,
+
+      nights: result.nights,
+
+      total: result.total
+
+    });
+
 
 
