@@ -33,3 +33,35 @@
     var nights = Math.round(
       (end - start) / 86400000
     );
+    var price = Number(pricePerNight);
+
+
+    // Validate dates
+
+    if (
+      !checkin ||
+      !checkout ||
+      isNaN(start.getTime()) ||
+      isNaN(end.getTime()) ||
+      nights <= 0
+    ) {
+
+      return {
+        error: "Check-out must be after check-in."
+      };
+
+    }
+
+
+    // Validate hotel price
+
+    if (
+      !Number.isFinite(price) ||
+      price < 0
+    ) {
+
+      return {
+        error: "The selected hotel's price is invalid."
+      };
+
+    
