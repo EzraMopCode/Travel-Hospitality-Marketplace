@@ -109,5 +109,14 @@
     // Add booking to existing bookings
 
     all.push(booking);
+     localStorage.setItem(
+      "travelBookings",
+      JSON.stringify(all)
+    );
+
+
+    return booking;
+
+  }
 
 
