@@ -164,7 +164,28 @@ var hotel = hotels.find(function (item) {
 
     var message =
       document.getElementById("booking-message");
+  if (
+      !message ||
+      !checkinInput ||
+      !checkoutInput ||
+      !guestsInput
+    ) {
 
+      return;
+
+    }
+
+
+    // Check selected hotel
+
+    if (!hotel) {
+
+      message.textContent =
+        "No hotel was found. Please select a hotel and try again.";
+
+      return;
+
+    }
 
 
 
