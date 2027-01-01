@@ -121,3 +121,23 @@ if (registerForm) {
 
         return;
       }
+
+      if (password.length < 4) {
+
+        message.textContent =
+          "Password must be at least 4 characters.";
+
+        return;
+      }
+
+
+      // Confirm password
+
+      if (password !== confirm) {
+
+        message.textContent =
+          "Passwords do not match.";
+
+        return;
+      };
+      
