@@ -19,7 +19,17 @@
 */
 (function () {
   "use strict";
-  // Booking form ids: use existing page ids; add id="booking-form",
-  // id="checkin", id="checkout", id="guests", id="booking-total",
-  // id="booking-message" in your page if they are missing.
-})();
+   function calculateBooking(
+    pricePerNight,
+    checkin,
+    checkout,
+    guests
+  ) {
+
+    var start = new Date(checkin);
+
+    var end = new Date(checkout);
+
+    var nights = Math.round(
+      (end - start) / 86400000
+    );
