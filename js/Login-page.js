@@ -57,3 +57,15 @@
       });
 
     });
+     if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var email = document.getElementById("loginIdentity").value;
+      var password = document.getElementById("loginPassword").value;
+      var message = document.getElementById("loginMessage");
+      if (!email || !password) { message.textContent = "Please fill email and password."; return; }
+      if (!checkLogin(email, password)) { message.textContent = "Wrong email or password."; return; }
+      message.textContent = "Login correct.";
+    });
+  }
+();
