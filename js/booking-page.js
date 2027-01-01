@@ -119,4 +119,14 @@
 
   }
 
+  window.calculateBooking = calculateBooking;
+
+  window.saveBooking = saveBooking;
+ var form = document.getElementById("booking-form");
+
+  if (!form) {
+    return;
+  }
+
+
 
