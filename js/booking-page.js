@@ -128,5 +128,16 @@
     return;
   }
 
+  var hotelId = new URLSearchParams(
+    window.location.search
+  ).get("id");
+
+
+  // Get hotel information
+
+  var hotels = Array.isArray(window.HOTELS)
+    ? window.HOTELS
+    : [];
+
 
 
