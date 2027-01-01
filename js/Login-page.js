@@ -140,4 +140,29 @@ if (registerForm) {
 
         return;
       };
-      
+
+      localStorage.setItem(
+        "travelUser",
+        JSON.stringify({
+          name: name,
+          phone: phone,
+          role: "traveler"
+        }))
+      ;
+
+
+      message.textContent =
+        "Account created. Welcome " + name + "!";
+
+
+      // Redirect to traveler dashboard
+
+      window.location.href =
+        "traveler-dashboard.html";
+
+    });
+
+  }
+
+();
+
