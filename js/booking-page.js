@@ -223,5 +223,22 @@ var result = calculateBooking(
 
     });
 
+    message.textContent =
+
+      "Booking confirmed! " +
+
+      result.nights +
+
+      " nights, total ETB " +
+
+      result.total.toLocaleString("en-US") +
+
+      ". Reference: " +
+
+      saved.id;
+
+  });
+
+})();
 
 
