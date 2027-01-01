@@ -21,4 +21,17 @@
   "use strict";
   var loginForm = document.getElementById("loginForm");
   var registerForm = document.getElementById("registerForm");
+  var loginTab = document.getElementById("loginTab");
+  var registerTab = document.getElementById("registerTab");
+  var loginPanel = document.getElementById("loginPanel");
+  var registerPanel = document.getElementById("registerPanel");
+
+  function showPanel(which) {
+    if (loginPanel) loginPanel.style.display = which === "login" ? "" : "none";
+    if (registerPanel) registerPanel.style.display = which === "register" ? "" : "none";
+    if (loginTab) loginTab.classList.toggle("active", which === "login");
+    if (registerTab) registerTab.classList.toggle("active", which === "register");
+  }
+  if (loginTab) loginTab.addEventListener("click", function () { showPanel("login"); });
+  if (registerTab) registerTab.addEventListener("click", function () { showPanel("register"); });
 })();
