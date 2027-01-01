@@ -138,6 +138,14 @@
   var hotels = Array.isArray(window.HOTELS)
     ? window.HOTELS
     : [];
+var hotel = hotels.find(function (item) {
+
+    return String(item.id) === String(hotelId);
+  if (!hotel && hotels.length > 0) {
+
+    hotel = hotels[0];
+
+  }
 
 
 
