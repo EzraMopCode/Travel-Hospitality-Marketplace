@@ -69,3 +69,55 @@
     });
   }
 ();
+if (registerForm) {
+
+    registerForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+
+      var nameInput =
+        document.getElementById("registerName");
+
+      var phoneInput =
+        document.getElementById("registerPhone");
+
+      var passwordInput =
+        document.getElementById("registerPassword");
+
+      var confirmInput =
+        document.getElementById("confirmPassword");
+
+      var message =
+        document.getElementById("registerMessage");
+
+
+      if (
+        !nameInput ||
+        !phoneInput ||
+        !passwordInput ||
+        !confirmInput ||
+        !message
+      ) {
+        return;
+      }
+
+
+      var name = nameInput.value.trim();
+
+      var phone = phoneInput.value.trim();
+
+      var password = passwordInput.value;
+
+      var confirm = confirmInput.value;
+
+
+      // Check empty fields
+
+      if (!name || !phone || !password || !confirm) {
+
+        message.textContent =
+          "Please fill all fields.";
+
+        return;
+      }
