@@ -35,3 +35,25 @@
   if (loginTab) loginTab.addEventListener("click", function () { showPanel("login"); });
   if (registerTab) registerTab.addEventListener("click", function () { showPanel("register"); });
 })();
+  document
+    .querySelectorAll("[data-toggle-password]")
+    .forEach(function (button) {
+
+      button.addEventListener("click", function () {
+
+        var inputId = button.getAttribute(
+          "data-toggle-password"
+        );
+
+        var input = document.getElementById(inputId);
+
+        if (input) {
+          input.type =
+            input.type === "password"
+              ? "text"
+              : "password";
+        }
+
+      });
+
+    });
